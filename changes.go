@@ -22,9 +22,10 @@ type Change struct {
 }
 
 type Settings struct {
-	Language string   `json:"language"`
-	History  []Change `json:"history"`
-	Pending  *Change  `json:"pending,omitempty"`
+	LastNotes string   `json:"lastNotes,omitempty"`
+	Language  string   `json:"language"`
+	History   []Change `json:"history"`
+	Pending   *Change  `json:"pending,omitempty"`
 }
 
 func loadSettings(path string) (Settings, error) {

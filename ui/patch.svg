@@ -1,0 +1,30 @@
+<svg aria-hidden="true" viewBox="0 0 188 130" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+  <linearGradient id="sheet" x1="0" y1="0" x2=".76" y2=".98">
+    <stop stop-color="#eddaff"/><stop offset=".34" stop-color="#bd91ff"/><stop offset="1" stop-color="#8243f1"/>
+  </linearGradient>
+  <linearGradient id="fold" x1="1" y1="0" x2="0" y2="1">
+    <stop stop-color="#f8eeff"/><stop offset="1" stop-color="#d7b9ff"/>
+  </linearGradient>
+  <linearGradient id="under" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#9b57ff"/><stop offset="1" stop-color="#5024ad"/>
+  </linearGradient>
+  <path id="gleam" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9"/>
+</defs>
+<g transform="rotate(-17 94 65)" stroke="#d8baff" stroke-opacity=".17">
+ <ellipse cx="94" cy="65" rx="90" ry="38"/><ellipse cx="94" cy="65" rx="111" ry="51" stroke-opacity=".08"/>
+</g>
+<g transform="rotate(-14 91 64)">
+ <rect x="53" y="30" width="59" height="73" rx="9" fill="#4e278c" stroke="#9859ed"/>
+ <rect x="59" y="26" width="59" height="73" rx="9" fill="url(#under)" stroke="#bc84ff"/>
+</g>
+<g transform="rotate(9 95 63)">
+ <path d="M74 24h29l21 21v46q0 9-9 9H74q-9 0-9-9V33q0-9 9-9Z" fill="url(#sheet)" stroke="#dcc2ff"/>
+ <path d="M103 24v14q0 7 7 7h14" fill="url(#fold)"/>
+ <path d="M78 47h13M78 59h32M78 69h32M78 79h19" stroke="#faf6ff" stroke-opacity=".9" stroke-linecap="round" stroke-width="4"/>
+</g>
+<use href="#gleam" transform="translate(127 87) scale(1.7)" fill="#f4eaff"/>
+<use href="#gleam" transform="translate(39 39) scale(.92)" fill="#c59aff"/>
+<use href="#gleam" transform="translate(139 29) scale(.55)" fill="#e5ccff"/>
+<circle cx="29" cy="57" r="1.6" fill="#a562ff"/><circle cx="155" cy="67" r="2" fill="#bd94ff"/><circle cx="55" cy="112" r="1.5" fill="#dbbaff"/>
+</svg>

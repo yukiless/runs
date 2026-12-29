@@ -50,6 +50,16 @@ func (a *app) refresh() string {
 func (a *app) perform(cmd, id, desired string) {
 	result := ""
 	switch cmd {
+	case "notesSeen":
+		if !a.storageError && a.settings.LastNotes != appVersion {
+			updated := a.settings
+			updated.LastNotes = appVersion
+			if a.save(updated) == nil {
+				a.settings = updated
+			} else {
+				result = "saveError"
+			}
+		}
 	case "language":
 		if id == "ar" || id == "en" {
 			a.settings.Language = id
@@ -93,7 +103,7 @@ func (a *app) request(token, cmd, id, desired string) bool {
 	if a.windowAction(cmd) {
 		return true
 	}
-	if (cmd != "scan" && cmd != "language" && cmd != "update") || !a.busy.CompareAndSwap(false, true) {
+	if (cmd != "scan" && cmd != "notesSeen" && cmd != "language" && cmd != "update") || !a.busy.CompareAndSwap(false, true) {
 		return false
 	}
 	go a.perform(cmd, id, desired)
@@ -171,6 +181,6 @@ func main() {
 		alert("Could not initialize runs.")
 		return
 	}
-	a.view.SetHtml(renderPage(a.token, a.settings.Language))
+	a.view.SetHtml(renderPage(a.token, a.settings.Language, a.settings.LastNotes))
 	a.view.Run()
 }

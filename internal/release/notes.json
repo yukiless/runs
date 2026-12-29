@@ -1,0 +1,42 @@
+[
+  {
+    "version": "1.2.2",
+    "items": [
+      {
+        "icon": "file-text",
+        "en": { "title": "Patch notes after each update", "body": "See what changed the first time you open a new version of runs." },
+        "ar": { "title": "ملخّص بعد كل تحديث", "body": "شوف وش تغيّر أول مرة تفتح فيها runs بعد التحديث." }
+      },
+      {
+        "icon": "history",
+        "en": { "title": "Browse previous versions", "body": "Click the runs logo, choose What’s new, then pick a version to read its notes." },
+        "ar": { "title": "سجل الإصدارات", "body": "اضغط على شعار runs، ثم «وش الجديد؟» واختر رقم الإصدار عشان تقرأ تفاصيله." }
+      },
+      {
+        "icon": "languages",
+        "en": { "title": "English and Arabic", "body": "Switch languages here without changing the rest of the app." },
+        "ar": { "title": "بالعربي والإنجليزي", "body": "تقدر تغيّر لغة الملخّص هنا وتخلّي لغة التطبيق مثل ما هي." }
+      }
+    ]
+  },
+  {
+    "version": "1.2.1",
+    "items": [
+      {
+        "icon": "refresh-cw",
+        "en": { "title": "Automatic updates", "body": "runs checks GitHub when it opens. Reopen the app to use a newly installed update." },
+        "ar": { "title": "تحديثات تلقائية", "body": "يبحث runs عن تحديثات في GitHub عند فتحه. بعد تثبيت التحديث، افتح التطبيق من جديد لتشغيله." }
+      },
+      {
+        "icon": "shield-check",
+        "en": { "title": "Verified downloads", "body": "runs checks the signature before installing an update and keeps a copy of the previous version." },
+        "ar": { "title": "التحقق من التحديث", "body": "يتحقق runs من توقيع التحديث قبل تثبيته ويحتفظ بنسخة من الإصدار السابق." }
+      },
+      {
+        "icon": "search",
+        "en": { "title": "Check anytime", "body": "Click the runs logo and choose Check for updates." },
+        "ar": { "title": "فحص يدوي", "body": "اضغط على شعار runs واختر «البحث عن تحديثات»." }
+      }
+    ]
+  }
+]

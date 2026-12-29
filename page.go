@@ -9,7 +9,7 @@ import (
 )
 
 var (
-	appVersion   = "1.2.0"
+	appVersion   = release.Notes[0].Version
 	repositoryID string
 	releaseKey   string
 )
@@ -29,8 +29,11 @@ func asset(name string) string {
 	return string(data)
 }
 
-func renderPage(token, language string) string {
-	build, _ := json.Marshal(map[string]any{"version": appVersion, "updates": updateClient().Enabled()})
+func renderPage(token, language, lastNotes string) string {
+	build, _ := json.Marshal(map[string]any{
+		"version": appVersion, "updates": updateClient().Enabled(),
+		"notes": release.Notes, "showNotes": release.Notes[0].NewerThan(lastNotes),
+	})
 	notices, _ := json.Marshal(asset("notices.txt"))
 	style := strings.NewReplacer(
 		"__INTER__", base64.StdEncoding.EncodeToString([]byte(asset("inter.woff2"))),
@@ -45,6 +48,7 @@ func renderPage(token, language string) string {
 		"__TOKEN__", token,
 		"__LANG__", language,
 		"__MARK__", asset("mark.svg"),
+		"__PATCH_ART__", asset("patch.svg"),
 		"__NOTICES__", string(notices),
 	).Replace(asset("index.html"))
 }

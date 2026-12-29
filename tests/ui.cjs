@@ -139,6 +139,40 @@ async function main() {
     const checked = () => roblox.getAttribute('aria-checked')
     const updates = () => p.evaluate(() => window.calls.filter((c) => c.cmd === 'update').length)
     const search = p.locator('input')
+    await done()
+    const seen = () => p.evaluate(() => window.calls.filter((c) => c.cmd === 'notesSeen').length)
+    const editions = await p.evaluate(() => build.notes)
+    const picker = p.locator('select[data-do=pickVersion]')
+    assert.equal(await seen(), 1)
+    assert.equal(await p.locator('dialog.patch[open]').count(), 1)
+    assert.equal(await p.textContent('#patch-title'), 'What’s new')
+    assert.equal(await picker.inputValue(), editions[0].version)
+    assert.equal(await p.locator('.patch-list li').count(), editions[0].items.length)
+    await capture('Patch-English')
+    await click('[data-do=patchLanguage]')
+    assert.equal(await p.getAttribute('dialog', 'dir'), 'rtl')
+    assert.equal(await p.getAttribute('html', 'dir'), 'ltr')
+    assert.equal(await p.textContent('#patch-title'), 'وش الجديد؟')
+    await capture('Patch-Arabic')
+    await picker.selectOption(editions[1].version)
+    assert.equal(
+      await p.locator('.patch-list strong').first().textContent(),
+      editions[1].items[0].ar.title,
+    )
+    await click('[data-do=patchLanguage]')
+    assert.equal(await picker.inputValue(), editions[1].version)
+    assert.equal(
+      await p.locator('.patch-list strong').first().textContent(),
+      editions[1].items[0].en.title,
+    )
+    await click('[data-do=gotIt]')
+    await click('[data-do=about]')
+    await click('[data-do=patchNotes]')
+    assert.equal(await picker.inputValue(), editions[0].version)
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog', { state: 'hidden' })
+    assert.equal(await seen(), 1)
+    assert.equal(await updates(), 0)
     assert.equal(await p.title(), 'runs')
     assert.equal(await p.textContent('#choose span'), 'Logon')
     assert.equal(await p.locator('dialog[open],#metrics,#sidebar').count(), 0)
@@ -287,9 +321,15 @@ async function main() {
     await click('[data-do=dismiss]')
     await p.goto('about:blank')
     await p.evaluate(mock)
-    await p.setContent(html.replace('"updates":false', '"updates":true'))
+    await p.setContent(
+      html
+        .replace('"updates":false', '"updates":true')
+        .replace('"showNotes":true', '"showNotes":false'),
+    )
     await p.waitForSelector('.row')
     await done()
+    assert.equal(await seen(), 0)
+    assert.equal(await p.locator('dialog[open]').count(), 0)
     const checks = () =>
       p.evaluate(() => window.calls.filter((c) => c.cmd === 'checkRelease').length)
     assert.equal(await checks(), 1)
@@ -327,12 +367,28 @@ async function main() {
     assert.equal(await p.locator('[data-do=checkRelease]').isVisible(), false)
     assert.equal(await checks(), 3)
     await click('[data-do=dismiss]')
+    await click('[data-do=about]')
+    await click('[data-do=patchNotes]')
+    assert.equal(await p.getAttribute('dialog', 'lang'), 'ar')
+    for (const [width, height] of [
+      [524, 410],
+      [400, 590],
+      [890, 710],
+    ]) {
+      await p.setViewportSize({ width, height })
+      for (let i = 0; i < 2; i++) {
+        await click('[data-do=patchLanguage]')
+        assert.ok(await p.evaluate(() => dialog.scrollWidth <= dialog.clientWidth + 1))
+      }
+    }
+    await click('[data-do=dismiss]')
+    assert.equal(await seen(), 0)
     assert.deepEqual(errors, [])
     assert.deepEqual(issues, [])
     await click('[data-do=exit]')
     assert.equal(await p.evaluate(() => window.calls.at(-1).cmd), 'exit')
     console.log(
-      'Header drag, double-click, control isolation, switches, keyboard, search, rescan, failed write, fast toggles, close, language, safety and sizing checks passed',
+      'Header drag, double-click, control isolation, switches, keyboard, search, rescan, failed write, fast toggles, close, language, safety, patch notes, version history, language isolation and sizing checks passed',
     )
   } finally {
     await browser.close()

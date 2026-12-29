@@ -66,10 +66,16 @@ func main() {
 	switch {
 	case len(os.Args) == 3 && os.Args[1] == "init":
 		err = configure(os.Args[2])
+	case len(os.Args) == 3 && os.Args[1] == "notes":
+		current := release.Notes[0]
+		err = os.WriteFile(os.Args[2], []byte(current.Markdown()), 0644)
+		if err == nil {
+			fmt.Println(current.Version)
+		}
 	case len(os.Args) == 2 && os.Args[1] == "sign":
 		err = sign()
 	default:
-		err = fmt.Errorf("expected init OWNER/REPO or sign")
+		err = fmt.Errorf("expected init OWNER/REPO, notes FILE or sign")
 	}
 	if err != nil {
 		log.Fatal(err)

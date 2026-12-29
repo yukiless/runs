@@ -137,7 +137,7 @@ let active = null,
   loadError = false,
   timeout
 const pending = new Map()
-const t = (k) => strings[k]?.[model.language === 'ar' ? 1 : 0] ?? k
+const t = (k, language = model.language) => strings[k]?.[language === 'ar' ? 1 : 0] ?? k
 const reason = (e) => reasons[e.reason]?.[model.language === 'ar' ? 1 : 0] ?? t('readonly')
 const selected = () => (active?.cmd === 'scan' ? active.id : model.section)
 const describe = (e) => e.sub || e.path?.split('\\').pop() || e.key || ''
@@ -357,9 +357,52 @@ async function checkRelease() {
   window.receiveRelease({ status: 'unavailableRelease', version: '' })
 }
 
+function patchNotes(language = model.language, version = build.version) {
+  const edition = build.notes.find((n) => n.version === version) || build.notes[0]
+  const ar = language === 'ar'
+  const label = (k) => t(k, language)
+  const previousFocus = dialog.open ? document.activeElement?.dataset.do : null
+  dialog.className = 'patch'
+  dialog.removeAttribute('aria-label')
+  dialog.setAttribute('aria-labelledby', 'patch-title')
+  dialog.lang = language
+  dialog.dir = ar ? 'rtl' : 'ltr'
+  dialog.innerHTML = `<div class="patch-top">
+ <div class="patch-art">${patchArt}</div>
+ <label class="version-picker" dir="ltr">v${esc(edition.version)} ${icon('chevron-down', 14)}
+ <select aria-label="${label('selectVersion')}" data-do="pickVersion">${build.notes.map((n) => `<option value="${esc(n.version)}" ${n === edition ? 'selected' : ''}>v${esc(n.version)}</option>`).join('')}</select></label>
+ <h1 id="patch-title">${label('whatsNew')}</h1>
+ <button class="tool" data-do="dismiss" aria-label="${label('dismiss')}">${icon('x', 18)}</button>
+ </div>
+ <ul class="patch-list">${edition.items.map((item) => `<li><span>${icon(item.icon, 19)}</span><div><strong>${esc(item[language].title)}</strong><p>${esc(item[language].body)}</p></div></li>`).join('')}</ul>
+ <div class="patch-bottom">
+ <button data-do="patchLanguage" lang="${ar ? 'en' : 'ar'}">${icon('languages', 17)}${ar ? 'English' : 'العربية'}</button>
+ <button data-do="gotIt" autofocus>${label('gotIt')}</button>
+ </div>`
+  if (!dialog.open) dialog.showModal()
+  const focus = ['pickVersion', 'patchLanguage'].includes(previousFocus) ? previousFocus : 'gotIt'
+  dialog.querySelector(`[data-do="${focus}"]`).focus({ preventScroll: true })
+  dialog.scrollTop = 0
+}
+
+dialog.addEventListener('change', (e) => {
+  if (e.target.dataset.do === 'pickVersion') patchNotes(dialog.lang, e.target.value)
+})
+
+dialog.addEventListener('close', () => {
+  if (dialog.classList.contains('patch') && releaseStatus.status === 'installedRelease')
+    show(releaseText())
+})
+
 function about() {
+  dialog.className = ''
+  dialog.removeAttribute('aria-labelledby')
+  dialog.setAttribute('aria-label', t('about'))
+  dialog.lang = model.language
+  dialog.dir = document.documentElement.dir
   dialog.innerHTML = `<div class="dialoghead"><strong dir="ltr">runs ${esc(build.version)}</strong><button class="tool" data-do="dismiss" aria-label="${t('dismiss')}">${icon('x')}</button></div>
  ${build.updates ? `<section id="release"><p>${t('autoRelease')}</p><div><span role="status"></span><button data-do="checkRelease" class="language">${icon('refresh-cw', 15)}${t('checkRelease')}</button></div></section>` : ''}
+ <button class="patch-open" data-do="patchNotes">${icon('file-text', 17)}${t('whatsNew')}${icon(model.language === 'ar' ? 'chevron-left' : 'chevron-right', 16)}</button>
  <p>${t('explain')}</p>
  <details><summary>${t('reference')}</summary>${sources.map(([label, url]) => `<p dir="ltr">${esc(label)}<br>${esc(url)}</p>`).join('')}</details>
  <details><summary>${t('licenses')}</summary><pre dir="ltr">${esc(notices)}</pre></details>`
@@ -457,6 +500,13 @@ document.addEventListener('click', (event) => {
     case 'about':
       about()
       break
+    case 'patchNotes':
+      patchNotes()
+      break
+    case 'patchLanguage':
+      patchNotes(dialog.lang === 'ar' ? 'en' : 'ar', dialog.querySelector('select').value)
+      break
+    case 'gotIt':
     case 'dismiss':
       dialog.close()
       break
@@ -529,3 +579,7 @@ header()
 toolbar()
 send('scan', 'logon')
 checkRelease()
+if (build.showNotes) {
+  patchNotes()
+  send('notesSeen')
+}
