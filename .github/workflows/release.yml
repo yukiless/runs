@@ -1,0 +1,54 @@
+name: Publish runs
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: runs-windows
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.fork
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      RUNS_VERSION: 1.2.${{ github.run_number }}
+      RUNS_PUBLIC_KEY: ${{ vars.RUNS_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Test and build
+        run: |
+          if ($env:RUNS_PUBLIC_KEY -cnotmatch '^[a-f0-9]{64}$') { throw 'Missing release public key' }
+          go mod verify
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go vet ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go test -count=1 -skip '^TestLocalInventory$' ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go build -trimpath -o "$env:RUNNER_TEMP\sign.exe" ./cmd/release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./build.ps1
+      - name: Sign the Windows update
+        env:
+          RUNS_SIGNING_SEED: ${{ secrets.RUNS_SIGNING_SEED }}
+        run: '& "$env:RUNNER_TEMP\sign.exe" sign'
+      - name: Publish a complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v$env:RUNS_VERSION"
+          Compress-Archive -Path runs.exe -DestinationPath runs-Windows-x64.zip
+          gh release create $tag runs.exe runs.exe.sig runs-Windows-x64.zip --target $env:GITHUB_SHA --title "runs $tag" --notes "Windows 10 and 11 x64. Extract runs-Windows-x64.zip once and open runs.exe. Signed updates apply automatically the next time you open the app." --latest

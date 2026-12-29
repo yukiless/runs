@@ -1,0 +1,7 @@
+*.exe
+*.syso
+*.zip
+node_modules
+*.exe.sig
+*.exe.previous
+.runs-*.tmp

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'nonce-__TOKEN__'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>runs</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header></header>
+<div id="bar"></div>
+<div id="warning" role="status" hidden></div>
+<section id="list" aria-live="polite"></section>
+</main>
+<dialog></dialog>
+<div role="status" id="toast"></div>
+<script nonce="__TOKEN__">
+const build=__BUILD__
+const token="__TOKEN__"
+const logomark=`__MARK__`
+const notices=__NOTICES__
+__ICONS__
+__STRINGS__
+__APP__
+</script>
+</body>
+</html>
