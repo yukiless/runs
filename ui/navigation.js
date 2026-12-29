@@ -11,6 +11,7 @@ function chooseMenu(index, focus = false) {
     b.tabIndex = cursor === i ? 0 : -1
     if (cursor === i && focus) b.focus({ preventScroll: true })
   })
+  if (inMenu()) scene(homeKeys[cursor])
   $('#caption').textContent = t(homeKeys[cursor])
 }
 function shortLabels() {
@@ -49,7 +50,7 @@ function menuMode(value) {
   const on = value && themed()
   root.classList.toggle('at-home', on)
   home.hidden = !on
-  scene(on ? 'home' : selected())
+  if (!on) scene(selected())
   if (on) {
     drawHome()
     if (!dialog.open) chooseMenu(cursor, true)
@@ -65,6 +66,7 @@ function goTo(key) {
     return
   }
   if (!Object.hasOwn(sections, key)) return
+  cursor = homeKeys.indexOf(key)
   menuMode(false)
   send('scan', key)
   $('.strip [aria-current=page]')?.focus({ preventScroll: true })

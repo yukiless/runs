@@ -1,4 +1,17 @@
 const strings = {
+  motionLabel: ['Menu backgrounds', 'خلفيات القوائم'],
+  pickGIF: ['Choose files', 'اختيار الملفات'],
+  resetGIF: ['Reset', 'استعادة'],
+  gifSaved: ['Saved on this PC.', 'تم الحفظ على جهازك.'],
+  gifReset: ['Default restored.', 'تمت استعادة الخلفية الأصلية.'],
+  gifError: [
+    'Choose one or five valid GIF, JPG or PNG files. Maximum 12 MB and 4096 pixels per side.',
+    'اختر ملفًا واحدًا أو خمسة ملفات GIF أو JPG أو PNG، حتى 12 ميغابايت و4096 بكسل لكل بُعد.',
+  ],
+  gifHint: [
+    'Choose one GIF, JPG or PNG for this item, or five in order for Logon, Apps, Tasks, Services and Drivers. Up to 12 MB each.',
+    'اختر صورة أو GIF للعنصر، أو خمس صور بالترتيب للدخول والتطبيقات والمهام والخدمات والتعريفات. حتى 12 ميغابايت للملف.',
+  ],
   menuLabel: ['Main menu', 'القائمة الرئيسية'],
   browse: ['Select', 'تنقّل'],
   confirm: ['Confirm', 'تأكيد'],

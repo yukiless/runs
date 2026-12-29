@@ -166,7 +166,10 @@ function header() {
 }
 
 function toolbar(value = '') {
-  if (!inMenu() && $('#art').dataset.scene) scene(selected())
+  if (!inMenu() && $('#art').dataset.scene) {
+    scene(selected())
+    if (themed()) cursor = homeKeys.indexOf(selected())
+  }
   $('#bar').innerHTML = `${sectionStrip()}<div class="category">
  <button id="choose" data-do="choose" aria-expanded="false" aria-controls="menu">${icon(sections[selected()], 18)}<span>${t(selected())}</span>${icon('chevron-down', 16)}</button>
  <div id="menu" hidden>${Object.entries(sections)
@@ -694,7 +697,7 @@ list.addEventListener('pointercancel', () => {
   drag = null
 })
 document.addEventListener('input', (e) => {
-  if (e.target.matches('input')) paint(true)
+  if (e.target.matches('.search input')) paint(true)
 })
 document.addEventListener('keydown', (event) => {
   if (dialog.open) return

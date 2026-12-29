@@ -72,6 +72,12 @@ function mock(language = 'en') {
   window.nextError = ''
   window.delay = 14
   window.runsRequest = async (key, cmd, id, desired) => {
+    if (cmd === 'motion') {
+      if (window.localScene) window.localScene(id).then((src) => window.receiveMotion(id, src))
+      else window.receiveMotion(id, '')
+      return true
+    }
+    if (cmd === 'saveMotion') return true
     if (cmd === 'art') {
       if (window.fixture) window.fixture(id).then((src) => window.receiveArt(id, src))
       else window.receiveArt(id, '')
@@ -139,6 +145,12 @@ async function main() {
     })
     p.setDefaultTimeout(3500)
     if (process.env.RUNS_ART_TEST) {
+      await p.exposeFunction('localScene', (id) => {
+        const file = __dirname + '/../ui/motion/' + id + '.webp'
+        return fs.existsSync(file)
+          ? 'data:image/webp;base64,' + fs.readFileSync(file).toString('base64')
+          : ''
+      })
       const gallery = require('../ui/gallery.json')
       await p.exposeFunction('fixture', (id) => {
         const pic = gallery[id]
@@ -256,6 +268,23 @@ async function main() {
         await p.waitForSelector('#home nav')
         await p.waitForTimeout(710)
         await capture('theme-' + theme)
+        const before = await p.evaluate(() => window.calls.filter((c) => c.cmd === 'scan').length)
+        for (const key of [
+          'running',
+          'tasks',
+          'services',
+          'drivers',
+          'settings',
+          'exit',
+          'logon',
+        ]) {
+          await p.hover('[data-route=' + key + ']')
+          assert.equal(await p.getAttribute('#art', 'data-scene'), theme + '-' + key)
+        }
+        assert.equal(
+          await p.evaluate(() => window.calls.filter((c) => c.cmd === 'scan').length),
+          before,
+        )
         await p.keyboard.press('ArrowDown')
         assert.equal(await p.getAttribute('#home .picked', 'data-route'), 'running')
         await p.keyboard.press('Enter')

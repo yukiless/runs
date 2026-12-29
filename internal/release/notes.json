@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.6.0",
+    "items": [
+      {
+        "icon": "layers",
+        "en": { "title": "Live menu previews", "body": "Move the pointer or use the arrow keys to preview each section before opening it." },
+        "ar": { "title": "معاينة أثناء التنقّل", "body": "حرّك المؤشر أو استخدم الأسهم لتتغير الخلفية قبل فتح القسم." }
+      },
+      {
+        "icon": "layout-grid",
+        "en": { "title": "More room for backgrounds", "body": "The larger window fits your screen. Choose a background for one menu item or select five files in section order." },
+        "ar": { "title": "مساحة أكبر للخلفيات", "body": "تتكيف النافذة الأكبر مع شاشتك. اختر خلفية لعنصر واحد أو حدّد خمسة ملفات بترتيب الأقسام." }
+      },
+      {
+        "icon": "activity",
+        "en": { "title": "Golden in motion", "body": "Five animated scenes play as you browse. Turn off Windows animation effects to use still backgrounds." },
+        "ar": { "title": "حركة في ثيم Golden", "body": "تظهر خمس لقطات متحركة أثناء التنقّل. أوقف تأثيرات الحركة في ويندوز لعرض خلفيات ثابتة." }
+      }
+    ]
+  },
+  {
     "version": "1.5.1",
     "items": [
       {

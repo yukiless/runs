@@ -19,21 +19,65 @@
 }
 #art img.visible {
   opacity: 1;
-  animation:
-    enterArt 0.42s cubic-bezier(0.17, 0.8, 0.3, 1) backwards,
-    hoverArt 6s 0.42s infinite alternate ease-in-out;
 }
-@keyframes enterArt {
+#art .motif {
+  position: absolute;
+  inset: 0;
+}
+#art .current-scene ~ .motif {
+  visibility: hidden;
+}
+#art .current-scene ~ .motif img {
+  visibility: hidden;
+}
+#art .current-scene {
+  animation: var(--entry) 0.36s cubic-bezier(0.19, 0.88, 0.34, 1) both;
+}
+#art .current-scene:before {
+  pointer-events: none;
+}
+[data-art='p3'] {
+  --entry: blueSweep;
+}
+[data-art='p4'] {
+  --entry: goldIris;
+}
+[data-art='p5'] {
+  --entry: paperCut;
+}
+[data-art='fata'] {
+  --entry: fadeThrough;
+}
+@keyframes blueSweep {
   from {
-    opacity: 0;
-    translate: var(--slide, -6vw) 3vh;
-    scale: 1.08;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
   }
 }
-@keyframes hoverArt {
+@keyframes goldIris {
+  from {
+    clip-path: circle(0 at 26% 47%);
+  }
   to {
-    translate: 0 -1.2%;
-    scale: 1.025;
+    clip-path: circle(110% at 26% 47%);
+  }
+}
+@keyframes paperCut {
+  from {
+    clip-path: polygon(110% 0, 100% 0, 100% 100%, 110% 100%, 120% 50%, 110% 55%, 120% 10%);
+  }
+  to {
+    clip-path: polygon(-40% 0, 100% 0, 100% 100%, -40% 100%, -10% 50%, -35% 55%, -10% 10%);
+  }
+}
+@keyframes fadeThrough {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 [data-art='p3'] {
@@ -60,7 +104,7 @@
   object-fit: cover;
   object-position: center top;
 }
-.at-home #art [data-art='p3'] img {
+.at-home #art [data-art='p3']:is([data-route-art='logon'], [data-route-art='exit']) img {
   height: 220vh;
   width: 220vh;
   top: auto;
@@ -94,30 +138,42 @@
   rotate: 17deg;
   line-height: 1;
 }
+
 #art [data-art='p4'] img {
   left: 0;
-  width: 52%;
+  width: 42%;
   height: 100%;
-  object-position: var(--crop, 50%) center;
-  clip-path: polygon(0 0, 98% 0, 71% 100%, 0 100%);
+  object-position: var(--crop, 36%) center;
+  clip-path: polygon(0 0, 100% 0, 79% 100%, 0 100%);
 }
 .at-home #art [data-art='p4'] img {
-  width: 100vh;
-  left: calc(22% - 50vh);
-  object-fit: contain;
-  clip-path: none;
+  width: 58%;
+  clip-path: polygon(0 0, 100% 0, 77% 100%, 0 100%);
 }
-[data-scene='p4-logon'] {
-  --crop: 29%;
-}
-[data-scene='p4-running'] {
+[data-route-art='running'][data-art='p4'] {
   --crop: 100%;
 }
-[data-scene='p4-tasks'] {
-  --crop: 2%;
+[data-route-art='tasks'][data-art='p4'] {
+  --crop: 50%;
 }
-[data-scene='p4-drivers'] {
-  --crop: 40%;
+[data-route-art='services'][data-art='p4'] {
+  --crop: 0%;
+}
+[data-route-art='drivers'][data-art='p4'] {
+  --crop: 32%;
+}
+[data-route-art='settings'][data-art='p4'] {
+  --crop: 66%;
+}
+[data-route-art='exit'][data-art='p4'] {
+  --crop: 42%;
+}
+#art [data-art='p4'][data-route-art='exit'] img {
+  height: 125%;
+  top: -7%;
+}
+[data-theme='p4'] #home nav {
+  left: 65%;
 }
 [data-art='p5'] {
   background: linear-gradient(119deg, #d6001a 52%, black 52% 55%, white 55% 57%, #020202 57%);
@@ -159,7 +215,7 @@
 }
 .at-home #art [data-art='fata'] img {
   width: 100%;
-  object-position: 86% center;
+  object-position: var(--homeCrop, 50%) center;
   mask-image: none;
 }
 .themes [data-art='p3'] img,
@@ -452,21 +508,15 @@
 [data-scene='p3-tasks'] {
   --focus-offset: 9vh;
 }
-#art[data-scene='p5-logon'] img {
+:root:not(.at-home) #art[data-scene='p5-logon'] img {
   width: 43%;
   right: -12%;
 }
-#art[data-scene='p5-running'] img {
+:root:not(.at-home) #art[data-scene='p5-running'] img {
   right: -4%;
 }
-#art[data-scene='p5-drivers'] img {
+:root:not(.at-home) #art[data-scene='p5-drivers'] img {
   right: -12%;
-}
-#art:is([data-scene='p4-running'], [data-scene='p4-tasks']) img {
-  height: 121%;
-  top: -2%;
-  width: 41%;
-  clip-path: polygon(0 0, 100% 0, 79% 100%, 0 100%);
 }
 [data-scene='fata-running'] {
   --crop: 12%;
@@ -486,4 +536,204 @@
 }
 [data-theme='p4'] #list .row.protected {
   border-radius: 0;
+}
+.at-home #art [data-art='fata']:is([data-route-art='logon'], [data-route-art='exit']) {
+  --homeCrop: 86%;
+}
+.at-home #art [data-route-art='exit'] img:not([data-picture^='p4']) {
+  filter: grayscale(1);
+}
+.at-home #art [data-art='p5']:not([data-route-art='logon'], [data-route-art='exit']) img {
+  height: 101%;
+  width: 61%;
+  right: -4%;
+}
+.at-home #art [data-art='p3']:not([data-route-art='logon'], [data-route-art='exit']) img {
+  left: calc(23% - 47.5vh + var(--focus-offset, 0vh));
+}
+#art .motif.custom-motion img.visible {
+  width: 100% !important;
+  height: 100% !important;
+  inset: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  clip-path: none !important;
+  rotate: none !important;
+  filter: none !important;
+  mask-image: none !important;
+}
+#art .custom-motion:after,
+#art .custom-motion:before {
+  display: none;
+}
+#art .custom-motion {
+  background: #09090b;
+}
+:root:not(.at-home) #art .custom-motion img.visible {
+  width: 46% !important;
+  object-fit: cover !important;
+}
+:root:not(.at-home):is([data-theme='p5'], [data-theme='fata']) #art .custom-motion img.visible {
+  left: auto !important;
+}
+#motion-settings {
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 0 0 12px;
+}
+#motion-settings summary {
+  color: var(--violet);
+  font-size: 13px;
+  cursor: pointer;
+}
+.motion-fields {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.motion-fields :is(select, button) {
+  font: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: var(--card);
+  color: var(--ink);
+}
+.motion-fields select {
+  flex: 1;
+}
+.motion-fields #choose-gif {
+  background: var(--accent);
+  color: var(--on);
+}
+#motion-settings small {
+  color: var(--sub);
+}
+#art .golden-clip {
+  background: linear-gradient(
+    109deg,
+    #ffe20c 0 54%,
+    #fff 54% 55%,
+    #ef3933 55% 56%,
+    #17121c 56% 90%,
+    #04bbba 90% 91%,
+    #ffda00 91%
+  );
+}
+#art .golden-clip.current-scene {
+  animation-duration: 0.19s;
+}
+.at-home #art [data-art='p4'].golden-clip img.visible {
+  width: 72%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  object-fit: cover;
+  object-position: var(--menu-focal, 90%) center;
+  clip-path: polygon(0 0, 89% 0, 67% 100%, 0 100%);
+}
+.at-home #art .golden-clip:after {
+  font-size: 18vh;
+  bottom: 0;
+  right: 0;
+}
+.at-home[data-theme='p4'] #home nav {
+  left: 70%;
+  transform: rotate(-11deg);
+}
+.at-home[data-theme='p4'] #home nav button {
+  font-size: min(7.2vh, 5vw);
+}
+.at-home[data-theme='p4']:lang(ar) #home nav button {
+  font-size: min(5vh, 4vw);
+}
+:root:not(.at-home) #art [data-art='p4'].golden-clip img.visible {
+  left: 0;
+  top: 0;
+  width: 37%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 43%) center;
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%);
+}
+:root:not(.at-home) #art [data-art='p4'].golden-clip:after {
+  display: none;
+}
+.golden-clip[data-route-art='logon'] {
+  --focal: 14%;
+}
+.golden-clip[data-route-art='tasks'] {
+  --focal: 62%;
+}
+.golden-clip[data-route-art='services'] {
+  --focal: 62%;
+}
+.golden-clip[data-route-art='drivers'] {
+  --focal: 45%;
+}
+#art .current-scene:not(.golden-clip) .edge-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(114deg, transparent 39%, #fff4 49%, #fffc 50%, transparent 53%);
+  mask-image: linear-gradient(0deg, black, transparent 13% 89%, black);
+  background-size: 280% 100%;
+  animation: glide 6.2s ease-in-out infinite;
+}
+#art [data-art='p3'] .edge-light {
+  mix-blend-mode: screen;
+}
+#art [data-art='p5'] .edge-light {
+  animation-timing-function: steps(22, end);
+  opacity: 0.68;
+}
+@keyframes glide {
+  0%,
+  15% {
+    background-position: 100% 0;
+  }
+  65%,
+  100% {
+    background-position: 0 0;
+  }
+}
+.at-home #art .custom-motion:after {
+  display: block;
+  content: '';
+  inset: 0;
+  position: absolute;
+  background: linear-gradient(90deg, #0007, transparent 50%);
+  rotate: 0;
+}
+.at-home:has(.custom-motion) #home nav {
+  left: 25%;
+}
+.at-home[data-theme='p5']:has(.custom-motion):is(
+    :has([data-scene='p5-logon']),
+    :has([data-scene='p5-tasks'])
+  )
+  #home
+  nav,
+.at-home[data-theme='p3']:has(.custom-motion):has([data-scene='p3-services']) #home nav {
+  left: 76%;
+}
+.at-home[data-theme='fata']:has(.custom-motion) #home nav {
+  left: 76%;
+}
+@media (prefers-reduced-motion: reduce) {
+  #art .edge-light {
+    display: none;
+  }
+}
+.golden-clip[data-route-art='running'] {
+  --focal: 74%;
+}
+.golden-clip[data-route-art='logon'] {
+  --menu-focal: 8%;
+}
+.golden-clip[data-route-art='drivers'] {
+  --menu-focal: 66%;
 }

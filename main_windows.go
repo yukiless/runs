@@ -109,6 +109,17 @@ func (a *app) request(token, cmd, id, desired string) bool {
 	if token != a.token {
 		return false
 	}
+	if cmd == "saveMotion" {
+		return saveMotion(filepath.Join(filepath.Dir(a.path), "Motion"), id, desired)
+	}
+	if cmd == "motion" && motionKey(id) {
+		go func() {
+			src := sceneMedia(filepath.Join(filepath.Dir(a.path), "Motion"), id)
+			args, _ := json.Marshal([]string{id, src})
+			a.view.Dispatch(func() { a.view.Eval("window.receiveMotion(..." + string(args) + ")") })
+		}()
+		return true
+	}
 	if cmd == "art" {
 		pic, ok := gallery[id]
 		if !ok {
@@ -205,7 +216,7 @@ func main() {
 	if w <= 0 || h <= 0 {
 		w, h = 1280, 800
 	}
-	width, height := min(scale(910), w-40), min(scale(758), h-60)
+	width, height := min(scale(1280), w-40), min(scale(800), h-60)
 	a.view = webview.NewWithOptions(webview.WebViewOptions{
 		DataPath: filepath.Join(dir, "WebView"), AutoFocus: true,
 		WindowOptions: webview.WindowOptions{Title: "runs", Width: uint(width), Height: uint(height), IconId: 1, Center: true},
