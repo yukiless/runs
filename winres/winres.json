@@ -3,7 +3,7 @@
   "RT_MANIFEST": {
     "#1": {
       "0409": {
-        "identity": { "name": "runs.StartupManager", "version": "1.6.0.0" },
+        "identity": { "name": "runs.StartupManager", "version": "1.6.1.0" },
         "description": "runs",
         "minimum-os": "win10",
         "execution-level": "as invoker",
@@ -16,15 +16,15 @@
   "RT_VERSION": {
     "#1": {
       "0000": {
-        "fixed": { "file_version": "1.6.0.0", "product_version": "1.6.0.0" },
+        "fixed": { "file_version": "1.6.1.0", "product_version": "1.6.1.0" },
         "info": {
           "0409": {
             "FileDescription": "runs Startup Manager",
-            "FileVersion": "1.6.0",
+            "FileVersion": "1.6.1",
             "InternalName": "runs",
             "OriginalFilename": "runs.exe",
             "ProductName": "runs",
-            "ProductVersion": "1.6.0"
+            "ProductVersion": "1.6.1"
           }
         }
       }

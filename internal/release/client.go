@@ -67,6 +67,7 @@ func (c Client) get(ctx context.Context, endpoint string, limit int64) ([]byte, 
 	req.Header.Set("User-Agent", "runs/"+c.Version)
 	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
 	if endpoint == "latest" {
+		req.Header.Set("Cache-Control", "no-cache")
 		req.Header.Set("Accept", "application/vnd.github+json")
 	} else {
 		req.Header.Set("Accept", "application/octet-stream")

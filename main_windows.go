@@ -236,6 +236,7 @@ func main() {
 		alert("Could not initialize runs.")
 		return
 	}
+	a.tray.onRestore = func() { a.view.Dispatch(func() { a.view.Eval("window.resumeUpdates?.()") }) }
 	a.tray.init(uintptr(a.view.Window()))
 	defer a.tray.remove()
 	a.view.SetHtml(renderPage(a.token, a.settings))

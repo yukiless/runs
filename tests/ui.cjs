@@ -491,6 +491,27 @@ async function main() {
     assert.deepEqual(issues, [])
     await click('[data-do=exit]')
     assert.equal(await p.evaluate(() => window.calls.at(-1).cmd), 'exit')
+    await p.goto('about:blank')
+    await p.evaluate(mock)
+    await p.evaluate(() => {
+      window.resultStatus = 'unavailableRelease'
+    })
+    await p.setContent(
+      html
+        .replace('"updates":false', '"updates":true')
+        .replace('"showNotes":true', '"showNotes":false'),
+    )
+    await p.waitForFunction(() => releaseStatus.status === 'unavailableRelease')
+    await p.evaluate(() => {
+      window.resultStatus = 'availableRelease'
+      window.dispatchEvent(new Event('online'))
+    })
+    await p.waitForSelector('dialog.upgrade[open]')
+    assert.equal(await checks(), 2)
+    assert.equal(
+      await p.evaluate(() => window.calls.filter((c) => c.cmd === 'installRelease').length),
+      0,
+    )
     const downloads = () =>
       p.evaluate(() => window.calls.filter((c) => c.cmd === 'installRelease').length)
     for (const lang of ['en', 'ar']) {
@@ -523,6 +544,10 @@ async function main() {
       }
       await click('dialog [data-do=dismiss]')
       assert.equal(await downloads(), 0)
+      await p.evaluate(() => window.resumeUpdates())
+      await p.waitForSelector('dialog.upgrade[open]')
+      assert.equal(await downloads(), 0)
+      await click('dialog [data-do=dismiss]')
       await capture('UpdateButton-' + lang)
       await p.evaluate(() => {
         window.installResult = 'invalidRelease'

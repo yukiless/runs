@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.6.1",
+    "items": [
+      {
+        "icon": "refresh-cw",
+        "en": { "title": "Update when you open runs", "body": "When a newer version is available, choose Update now or Later. Reopening runs from the tray also checks for updates." },
+        "ar": { "title": "التحديث عند فتح runs", "body": "إذا توفر إصدار جديد، اختر «حدّث الآن» أو «لاحقًا». يفحص التطبيق التحديثات أيضًا عند استعادته من شريط المهام." }
+      },
+      {
+        "icon": "check",
+        "en": { "title": "Automatic retry", "body": "If the startup check fails, runs retries after a minute or when the connection returns." },
+        "ar": { "title": "إعادة المحاولة تلقائيًا", "body": "إذا تعذّر الفحص عند التشغيل، يحاول runs مرة ثانية بعد دقيقة أو عند عودة الاتصال." }
+      },
+      {
+        "icon": "layers",
+        "en": { "title": "Menu previews", "body": "Explore the larger window, animated Golden scenes and custom backgrounds introduced in 1.6.0." },
+        "ar": { "title": "معاينة القوائم", "body": "جرّب النافذة الأكبر ولقطات Golden المتحركة والخلفيات المخصصة من إصدار 1.6.0." }
+      }
+    ]
+  },
+  {
     "version": "1.6.0",
     "items": [
       {

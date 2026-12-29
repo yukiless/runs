@@ -40,6 +40,7 @@ type trayData struct {
 }
 
 type tray struct {
+	onRestore     func()
 	data          trayData
 	ready, hidden bool
 	notify        func(uintptr, *trayData) bool
@@ -94,6 +95,9 @@ func (t *tray) restore() {
 	}
 	showWindow.Call(t.data.Window, mode)
 	foreground.Call(t.data.Window)
+	if t.onRestore != nil {
+		t.onRestore()
+	}
 }
 
 func (t *tray) proc(hwnd, msg, wp, lp, id, ref uintptr) uintptr {

@@ -17,6 +17,8 @@ func TestTray(t *testing.T) {
 	}
 	defer user32.NewProc("DestroyWindow").Call(hwnd)
 	var tr tray
+	restored := 0
+	tr.onRestore = func() { restored++ }
 	tr.init(hwnd)
 	if !tr.ready || tr.data.Icon == 0 || tr.data.Size != 976 || taskbarCreated == 0 {
 		t.Fatal("invalid tray configuration", tr.data.Size)
@@ -39,7 +41,7 @@ func TestTray(t *testing.T) {
 		t.Fatal("window still visible")
 	}
 	send.Call(hwnd, trayEvent, 1, 0x202)
-	if !visible() || deletes != 1 || tr.hidden {
+	if !visible() || deletes != 1 || tr.hidden || restored != 1 {
 		t.Fatal("restore failed")
 	}
 	tr.minimize()

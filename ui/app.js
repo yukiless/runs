@@ -372,6 +372,23 @@ function paintRelease() {
 
 let offerPending = false
 let manualUpdate = false
+let retryTimer
+let retryAvailable = true
+let lastReleaseCheck = 0
+window.resumeUpdates = () => {
+  if (!build.updates || offerPending || (dialog.classList.contains('upgrade') && dialog.open))
+    return
+  if (releaseStatus.status === 'availableRelease') {
+    offerPending = true
+    promptRelease()
+    return
+  }
+  if (releaseStatus.status === 'checkingRelease' || Date.now() - lastReleaseCheck < 30000) return
+  checkRelease()
+}
+window.addEventListener('online', () => {
+  if (releaseStatus.status === 'unavailableRelease' && !dialog.open) checkRelease()
+})
 
 function promptRelease() {
   if (dialog.open && !dialog.classList.contains('upgrade') && !dialog.querySelector('#release'))
@@ -430,6 +447,12 @@ window.receiveRelease = (result) => {
   const installing = releaseStatus.status === 'downloadingRelease'
   releaseStatus = result
   paintRelease()
+  if (!manual && !installing && result.status === 'unavailableRelease' && retryAvailable) {
+    retryAvailable = false
+    retryTimer = setTimeout(() => {
+      if (releaseStatus.status === 'unavailableRelease') checkRelease()
+    }, 60000)
+  }
   if (manual && result.status === 'availableRelease') {
     installRelease()
     return
@@ -453,6 +476,8 @@ async function checkRelease(manual = false) {
     dialog.querySelector('p').textContent = t('checkingRelease')
     dialog.querySelector('[data-do=checkRelease]').disabled = true
   }
+  clearTimeout(retryTimer)
+  lastReleaseCheck = Date.now()
   manualUpdate = manual
   releaseStatus = { status: 'checkingRelease', version: '' }
   paintRelease()
