@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="__LANG__">
+<html lang="__LANG__" data-theme="__THEME__">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'nonce-__TOKEN__'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -8,6 +8,7 @@
 <style>__STYLE__</style>
 </head>
 <body>
+<div id="art" aria-hidden="true"></div>
 <main>
 <header></header>
 <div id="bar"></div>
@@ -24,6 +25,7 @@ const patchArt=`__PATCH_ART__`
 const notices=__NOTICES__
 __ICONS__
 __STRINGS__
+__THEMES__
 __APP__
 </script>
 </body>

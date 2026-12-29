@@ -8,11 +8,11 @@ import (
 
 func TestPage(t *testing.T) {
 	for _, lang := range []string{"en", "ar"} {
-		page := renderPage("test", lang, "")
-		if !strings.Contains(page, `<html lang="`+lang+`">`) || !strings.Contains(page, `nonce="test"`) || !strings.Contains(page, `default-src 'none'`) {
+		page := renderPage("test", Settings{Language: lang})
+		if !strings.Contains(page, `<html lang="`+lang+`" data-theme="runs">`) || !strings.Contains(page, `nonce="test"`) || !strings.Contains(page, `default-src 'none'`) {
 			t.Fatal("missing document configuration")
 		}
-		for _, key := range []string{"__BUILD__", "__APP__", "__STYLE__", "__ARABIC__", "__ICONS__", "__INTER__", "__TOKEN__", "__LANG__", "__MARK__", "__PATCH_ART__", "__NOTICES__", "__STRINGS__"} {
+		for _, key := range []string{"__BUILD__", "__APP__", "__STYLE__", "__THEME__", "__THEMES__", "__ARABIC__", "__ICONS__", "__INTER__", "__TOKEN__", "__LANG__", "__MARK__", "__PATCH_ART__", "__NOTICES__", "__STRINGS__"} {
 			if strings.Contains(page, key) {
 				t.Fatal(key)
 			}
@@ -37,7 +37,7 @@ func TestNotesOnUpgrade(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	first := renderPage("test", settings.Language, settings.LastNotes)
+	first := renderPage("test", settings)
 	if !strings.Contains(first, `"showNotes":true`) || !strings.Contains(first, `"version":"`+appVersion+`"`) {
 		t.Fatal("existing installs must see the new version")
 	}
@@ -49,7 +49,23 @@ func TestNotesOnUpgrade(t *testing.T) {
 	if err != nil || saved.Language != "ar" || saved.LastNotes != appVersion {
 		t.Fatal("preferences lost", err)
 	}
-	if !strings.Contains(renderPage("test", saved.Language, saved.LastNotes), `"showNotes":false`) {
+	if !strings.Contains(renderPage("test", saved), `"showNotes":false`) {
 		t.Fatal("repeated notes")
+	}
+}
+
+func TestThemePreference(t *testing.T) {
+	path := t.TempDir() + "/settings.json"
+	for _, choice := range []string{"p5", "p4", "p3", "fata", "runs"} {
+		if err := storeSettings(path, Settings{Theme: choice, Language: "ar", LastNotes: appVersion}); err != nil {
+			t.Fatal(err)
+		}
+		prefs, err := loadSettings(path)
+		if err != nil || prefs.Theme != choice || !strings.Contains(renderPage("test", prefs), `lang="ar" data-theme="`+choice+`"`) {
+			t.Fatal(choice, err)
+		}
+	}
+	if themeName("other") != "runs" {
+		t.Fatal("unexpected theme")
 	}
 }

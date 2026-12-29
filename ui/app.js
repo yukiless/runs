@@ -154,8 +154,9 @@ function header() {
   $('header').innerHTML =
     `<button data-do="about" class="brand" dir="ltr" title="${t('about')}">${logomark}runs</button>
  <div class="actions">
- <button class="language" data-do="language" lang="${ar ? 'en' : 'ar'}">${icon('languages', 18)}${ar ? 'English' : 'العربية'}</button>
+ <button class="tool" data-do="settings" title="${t('settings')}" aria-label="${t('settings')}">${icon('settings', 18)}</button>
  <button class="tool" data-do="scan" title="${t('refresh')} (F5)" aria-label="${t('refresh')}">${icon('refresh-cw', 18)}</button>
+ <button class="tool minimize" data-do="minimize" title="${t('minimize')}" aria-label="${t('minimize')}">${icon('minus', 20)}</button>
  <button class="tool exit" data-do="exit" title="${t('exit')} (Esc)" aria-label="${t('exit')}">${icon('x', 21)}</button>
  </div>`
 }
@@ -309,7 +310,10 @@ window.receive = (data) => {
   if (changedLanguage) {
     header()
     toolbar(query)
+    if (dialog.open && dialog.classList.contains('preferences')) settings()
   }
+  if (last?.cmd === 'theme' && !commands.some((c) => c.cmd === 'theme'))
+    applyTheme(data.theme || 'runs')
   if (data.result && data.result !== 'changed') show(t(data.result))
   if (
     data.result === 'changed' &&
@@ -459,6 +463,22 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('.category')) closeMenu()
   if (!b || b.disabled) return
   const d = b.dataset
+  if (d.themeChoice) {
+    if (d.themeChoice !== document.documentElement.dataset.theme) {
+      applyTheme(d.themeChoice)
+      send('theme', d.themeChoice)
+    }
+    return
+  }
+  if (d.lang) {
+    if (
+      d.lang !== model.language ||
+      active?.cmd === 'language' ||
+      commands.some((c) => c.cmd === 'language')
+    )
+      send('language', d.lang)
+    return
+  }
   if (d.toggle) {
     if (dragged === b) {
       dragged = null
@@ -510,8 +530,11 @@ document.addEventListener('click', (event) => {
     case 'dismiss':
       dialog.close()
       break
-    case 'language':
-      if (!active) send('language', model.language === 'ar' ? 'en' : 'ar')
+    case 'settings':
+      settings()
+      break
+    case 'minimize':
+      windowAction('minimize')
       break
     case 'clear':
       $('input').value = ''
@@ -575,6 +598,7 @@ document.addEventListener('keydown', (event) => {
 })
 for (const event of ['drop', 'dragover', 'dragstart'])
   document.addEventListener(event, (e) => e.preventDefault())
+applyTheme(document.documentElement.dataset.theme)
 header()
 toolbar()
 send('scan', 'logon')

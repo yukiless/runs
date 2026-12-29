@@ -29,10 +29,10 @@ func asset(name string) string {
 	return string(data)
 }
 
-func renderPage(token, language, lastNotes string) string {
+func renderPage(token string, settings Settings) string {
 	build, _ := json.Marshal(map[string]any{
 		"version": appVersion, "updates": updateClient().Enabled(),
-		"notes": release.Notes, "showNotes": release.Notes[0].NewerThan(lastNotes),
+		"notes": release.Notes, "showNotes": release.Notes[0].NewerThan(settings.LastNotes),
 	})
 	notices, _ := json.Marshal(asset("notices.txt"))
 	style := strings.NewReplacer(
@@ -41,12 +41,14 @@ func renderPage(token, language, lastNotes string) string {
 	).Replace(asset("style.css"))
 	return strings.NewReplacer(
 		"__BUILD__", string(build),
-		"__STYLE__", style,
+		"__STYLE__", style+asset("themes.css"),
 		"__ICONS__", asset("icons.js"),
 		"__STRINGS__", asset("languages.js"),
 		"__APP__", asset("app.js"),
 		"__TOKEN__", token,
-		"__LANG__", language,
+		"__LANG__", settings.Language,
+		"__THEME__", themeName(settings.Theme),
+		"__THEMES__", asset("themes.js"),
 		"__MARK__", asset("mark.svg"),
 		"__PATCH_ART__", asset("patch.svg"),
 		"__NOTICES__", string(notices),

@@ -1,5 +1,43 @@
 [
   {
+    "version": "1.3.0",
+    "items": [
+      {
+        "icon": "layers",
+        "en": {
+          "title": "Four new themes",
+          "body": "Try Persona 5, Persona 4, Persona 3 or The House in Fata Morgana in Settings. Themes switch instantly and stay selected."
+        },
+        "ar": {
+          "title": "أربعة ثيمات جديدة",
+          "body": "جرّب ثيمات بيرسونا ٥ و٤ و٣ أو The House in Fata Morgana من الإعدادات. يتغيّر الثيم فورًا وينحفظ اختيارك."
+        }
+      },
+      {
+        "icon": "settings",
+        "en": {
+          "title": "Language and appearance",
+          "body": "Open Settings with the gear icon to switch between English and Arabic or return to the original purple theme."
+        },
+        "ar": {
+          "title": "اللغة والمظهر",
+          "body": "اضغط على الترس لتغيير اللغة بين العربية والإنجليزية أو للرجوع إلى الثيم البنفسجي الأصلي."
+        }
+      },
+      {
+        "icon": "panel-top-close",
+        "en": {
+          "title": "Minimize to the system tray",
+          "body": "Press the minus button to keep runs in the background. Click its icon by the clock to return. The × button quits runs."
+        },
+        "ar": {
+          "title": "التصغير بجوار الساعة",
+          "body": "اضغط زر التصغير ليبقى runs شغّالًا بالخلفية. اضغط أيقونته بجوار الساعة للرجوع، أو × للخروج بالكامل."
+        }
+      }
+    ]
+  },
+  {
     "version": "1.2.2",
     "items": [
       {

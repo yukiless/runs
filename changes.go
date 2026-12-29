@@ -22,10 +22,19 @@ type Change struct {
 }
 
 type Settings struct {
+	Theme     string   `json:"theme,omitempty"`
 	LastNotes string   `json:"lastNotes,omitempty"`
 	Language  string   `json:"language"`
 	History   []Change `json:"history"`
 	Pending   *Change  `json:"pending,omitempty"`
+}
+
+func themeName(name string) string {
+	switch name {
+	case "p5", "p4", "p3", "fata":
+		return name
+	}
+	return "runs"
 }
 
 func loadSettings(path string) (Settings, error) {

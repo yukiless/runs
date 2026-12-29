@@ -1,6 +1,6 @@
 # runs
 
-Choose which apps start when you sign in to Windows. Switch between English and Arabic from the top of the window.
+Choose which apps start when you sign in to Windows. Open Settings to switch between English and Arabic and choose a theme.
 
 **[Download runs for Windows x64](https://github.com/yukiless/runs/releases/latest/download/runs-Windows-x64.zip)** · [All releases](https://github.com/yukiless/runs/releases)
 
@@ -9,6 +9,10 @@ Extract the ZIP to a folder you can write to and open `runs.exe`. Requires Windo
 ![The Logon view with example startup apps, switches and a protected Windows Security entry](docs/logon.png)
 
 ## Using runs
+
+Click the gear to try the original purple theme or four designs inspired by Persona 5, Persona 4, Persona 3 and The House in Fata Morgana. The theme changes instantly and stays selected when you reopen runs.
+
+Use **−** to minimize to the Windows system tray. Click the runs icon near the clock to restore the window. **×** quits the app.
 
 - **Logon** lets you change supported startup apps for your Windows account. Changes apply at the next sign-in.
 - **Running apps** lets you ask a supported window to close. Save your work first.

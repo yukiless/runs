@@ -16,6 +16,7 @@ import (
 )
 
 type app struct {
+	tray         tray
 	updater      updater
 	view         webview.WebView
 	token        string
@@ -28,6 +29,7 @@ type app struct {
 }
 
 type report struct {
+	Theme string `json:"theme"`
 	Scan
 	Result   string `json:"result"`
 	Language string `json:"language"`
@@ -60,6 +62,16 @@ func (a *app) perform(cmd, id, desired string) {
 				result = "saveError"
 			}
 		}
+	case "theme":
+		if themeName(id) == id {
+			next := a.settings
+			next.Theme = id
+			if a.storageError || a.save(next) != nil {
+				result = "saveError"
+			} else {
+				a.settings = next
+			}
+		}
 	case "language":
 		if id == "ar" || id == "en" {
 			a.settings.Language = id
@@ -86,7 +98,7 @@ func (a *app) perform(cmd, id, desired string) {
 	if a.storageError {
 		a.scan.warn("storage")
 	}
-	data, _ := json.Marshal(report{Scan: a.scan, Result: result, Language: a.settings.Language, Section: a.section})
+	data, _ := json.Marshal(report{Theme: themeName(a.settings.Theme), Scan: a.scan, Result: result, Language: a.settings.Language, Section: a.section})
 	a.view.Dispatch(func() {
 		a.busy.Store(false)
 		a.view.Eval("window.receive(" + string(data) + ")")
@@ -103,7 +115,7 @@ func (a *app) request(token, cmd, id, desired string) bool {
 	if a.windowAction(cmd) {
 		return true
 	}
-	if (cmd != "scan" && cmd != "notesSeen" && cmd != "language" && cmd != "update") || !a.busy.CompareAndSwap(false, true) {
+	if (cmd != "theme" && cmd != "scan" && cmd != "notesSeen" && cmd != "language" && cmd != "update") || !a.busy.CompareAndSwap(false, true) {
 		return false
 	}
 	go a.perform(cmd, id, desired)
@@ -119,6 +131,9 @@ func main() {
 	windows.SetDefaultDllDirectories(windows.LOAD_LIBRARY_SEARCH_SYSTEM32)
 	mutex, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr(`Local\runs.StartupManager.1`))
 	if err != nil {
+		if err == windows.ERROR_ALREADY_EXISTS && restoreExisting() {
+			return
+		}
 		alert("runs is already open or unavailable in this session.")
 		return
 	}
@@ -181,6 +196,8 @@ func main() {
 		alert("Could not initialize runs.")
 		return
 	}
-	a.view.SetHtml(renderPage(a.token, a.settings.Language, a.settings.LastNotes))
+	a.tray.init(uintptr(a.view.Window()))
+	defer a.tray.remove()
+	a.view.SetHtml(renderPage(a.token, a.settings))
 	a.view.Run()
 }

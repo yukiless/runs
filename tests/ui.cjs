@@ -73,7 +73,7 @@ function mock() {
   window.delay = 14
   window.runsRequest = async (key, cmd, id, desired) => {
     calls.push({ key, cmd, id, desired })
-    if (['exit', 'drag', 'maximize'].includes(cmd)) return true
+    if (['exit', 'minimize', 'drag', 'maximize'].includes(cmd)) return true
     if (cmd === 'checkRelease') {
       setTimeout(
         () =>
@@ -87,6 +87,7 @@ function mock() {
     }
     model.result = ''
     if (cmd === 'scan') model.section = id
+    if (cmd === 'theme') model.theme = id
     if (cmd === 'language') model.language = id
     if (cmd === 'update') {
       const e = entries.find((item) => item.id === id)
@@ -130,6 +131,14 @@ async function main() {
     }
     const click = (sel) => p.locator(sel).first().click()
     const done = () => p.waitForFunction(() => !active && !commands.length)
+    const switchLanguage = async () => {
+      await click('[data-do=settings]')
+      const target = (await p.getAttribute('html', 'lang')) === 'en' ? 'ar' : 'en'
+      await click('[data-lang=' + target + ']')
+      await done()
+      assert.equal(await p.getAttribute('dialog', 'lang'), target)
+      await click('[data-do=dismiss]')
+    }
     const section = async (name) => {
       await click('#choose')
       await click('[data-kind="' + name + '"]')
@@ -198,7 +207,7 @@ async function main() {
       await p.mouse.down({ button: 'right' })
       await p.mouse.move(x + 50, y + 20, { steps: 5 })
       await p.mouse.up({ button: 'right' })
-      for (const button of ['about', 'exit', 'scan', 'language']) {
+      for (const button of ['about', 'exit', 'scan', 'settings', 'minimize']) {
         const r = await p.locator('[data-do="' + button + '"]').boundingBox()
         await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2)
         await p.mouse.down()
@@ -209,6 +218,23 @@ async function main() {
     }
     await checkFrame()
     await capture('English')
+    await click('[data-do=minimize]')
+    assert.equal(await p.evaluate(() => window.calls.at(-1).cmd), 'minimize')
+    await click('[data-do=settings]')
+    await capture('Settings')
+    for (const theme of ['p5', 'p4', 'p3', 'fata', 'runs']) {
+      await click('[data-theme-choice=' + theme + ']')
+      assert.equal(await p.getAttribute('html', 'data-theme'), theme)
+      await done()
+      await click('[data-do=dismiss]')
+      await capture('theme-' + theme)
+      await click('[data-do=settings]')
+      assert.equal(
+        await p.getAttribute('[data-theme-choice=' + theme + ']', 'aria-pressed'),
+        'true',
+      )
+    }
+    await click('[data-do=dismiss]')
     await search.fill('rob')
     assert.equal(await p.locator('.row').count(), 1)
     await roblox.click()
@@ -246,7 +272,7 @@ async function main() {
     assert.equal(await checked(), 'true')
     assert.ok((await p.textContent('#toast')).includes('Windows'))
     await p.evaluate(() => document.querySelector('#toast').classList.remove('show'))
-    await click('[data-do=language]')
+    await switchLanguage()
     await done()
     assert.equal(await p.getAttribute('html', 'dir'), 'rtl')
     assert.equal(await search.inputValue(), 'rob')
@@ -257,7 +283,10 @@ async function main() {
     await click('[data-do=clear]')
     await checkFrame()
     await capture('Arabic')
-    await click('[data-do=language]')
+    await click('[data-do=settings]')
+    await capture('Settings-Arabic')
+    await click('[data-do=dismiss]')
+    await switchLanguage()
     await done()
     const before = await updates()
     await click('.protected .locked')
@@ -300,7 +329,7 @@ async function main() {
     ]) {
       await p.setViewportSize({ width, height })
       for (let i = 0; i < 2; i++) {
-        await click('[data-do=language]')
+        await switchLanguage()
         await done()
         const overflow = await p.evaluate(() =>
           [...document.querySelectorAll('header,#bar,.row,.identity,.switch,.status,main,body')]
@@ -345,7 +374,7 @@ async function main() {
       document.querySelector('#release [role=status]').textContent.includes('verification failed'),
     )
     await click('[data-do=dismiss]')
-    await click('[data-do=language]')
+    await switchLanguage()
     await done()
     assert.equal(await checks(), 2)
     await click('[data-do=about]')

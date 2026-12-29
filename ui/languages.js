@@ -1,4 +1,12 @@
 const strings = {
+  settings: ['Settings', 'الإعدادات'],
+  language: ['Language', 'اللغة'],
+  themes: ['Theme', 'الثيم'],
+  minimize: ['Minimize to tray', 'تصغير إلى جوار الساعة'],
+  trayHint: [
+    'Minimize to keep runs in the system tray. Click its icon to return.',
+    'صغّر runs ليبقى شغّالًا بجوار الساعة. اضغط على أيقونته للرجوع.',
+  ],
   logon: ['Logon', 'تسجيل الدخول'],
   tasks: ['Scheduled tasks', 'المهام المجدولة'],
   services: ['Services', 'الخدمات'],

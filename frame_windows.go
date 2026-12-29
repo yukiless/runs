@@ -62,6 +62,8 @@ func toggleMaximize(hwnd uintptr) {
 
 func (a *app) windowAction(cmd string) bool {
 	switch cmd {
+	case "minimize":
+		a.view.Dispatch(a.tray.minimize)
 	case "exit":
 		a.view.Dispatch(a.view.Destroy)
 	case "drag":
