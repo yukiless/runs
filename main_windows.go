@@ -109,6 +109,18 @@ func (a *app) request(token, cmd, id, desired string) bool {
 	if token != a.token {
 		return false
 	}
+	if cmd == "art" {
+		pic, ok := gallery[id]
+		if !ok {
+			return false
+		}
+		go func() {
+			src := pic.load(filepath.Join(filepath.Dir(a.path), "Art"))
+			args, _ := json.Marshal([]string{id, src})
+			a.view.Dispatch(func() { a.view.Eval("window.receiveArt(..." + string(args) + ")") })
+		}()
+		return true
+	}
 	if cmd == "checkRelease" {
 		return a.checkRelease()
 	}

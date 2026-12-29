@@ -3,30 +3,6 @@
   overflow: hidden;
   position: relative;
 }
-.motif:not([data-art='runs'])::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url(data:image/webp;base64,__SCENES__);
-  background-size: 201% 202%;
-  background-position: var(--px) var(--py);
-}
-[data-art='p3'] {
-  --px: 0%;
-  --py: 0%;
-}
-[data-art='p4'] {
-  --px: 100%;
-  --py: 0%;
-}
-[data-art='p5'] {
-  --px: 0%;
-  --py: 100%;
-}
-[data-art='fata'] {
-  --px: 100%;
-  --py: 100%;
-}
 [data-art='runs'] {
   background: linear-gradient(140deg, #39166f, #c589ff) !important;
 }
@@ -34,28 +10,6 @@
 [data-theme='runs'] .back-home,
 .at-home :is(#bar, #warning, #list, .back-home) {
   display: none;
-}
-#art .motif {
-  height: 100%;
-  width: max(100vw, 150vh);
-  opacity: 0.38;
-  transition: opacity 0.35s;
-}
-#art .motif::before {
-  background-size: 201% 202%;
-}
-#art :is([data-art='fata'], [data-art='p5']) {
-  left: 50%;
-  transform: translateX(-50%);
-}
-#art [data-art='fata'] {
-  left: auto;
-  right: 0;
-  position: absolute;
-  transform: none;
-}
-.at-home #art .motif {
-  opacity: 1;
 }
 [data-theme='fata'].at-home #art:after {
   content: '';
@@ -331,49 +285,6 @@ html[lang='ar'][data-theme='fata'] #home nav button {
   width: 3px;
   height: 3px;
 }
-:root:not(.at-home):not([data-theme='runs']) #list {
-  animation: arrive 0.3s ease-out;
-}
-:root:not(.at-home):not([data-theme='runs']) .row {
-  background: color-mix(in srgb, var(--card) 91%, transparent);
-  transition:
-    background 0.16s,
-    border-color 0.16s;
-}
-:root:not(.at-home):not([data-theme='runs']) .row:hover {
-  border-color: var(--violet);
-  background: var(--shade);
-}
-[data-theme='p5'] #choose,
-[data-theme='p5'] .row .name strong {
-  text-transform: uppercase;
-}
-[data-theme='p4'] .row .name strong {
-  font-family: Georgia, serif;
-  font-size: 16px;
-}
-[data-theme='fata'] #list .row {
-  background: #100e12cc;
-  border-width: 0 0 1px;
-  border-radius: 0;
-}
-@media (min-width: 800px) {
-  :root:not(.at-home):not([data-theme='runs']) main {
-    width: 77%;
-    margin-right: 0;
-    max-width: none;
-    padding-inline-start: 0;
-  }
-  :root[data-theme='p5']:not(.at-home) main,
-  :root[data-theme='fata']:not(.at-home) main {
-    margin-left: 0;
-    margin-right: auto;
-    padding-inline: 3vw 0;
-  }
-  :root:not(.at-home):not([data-theme='runs']) #art .motif {
-    opacity: 0.84;
-  }
-}
 @keyframes arrive {
   from {
     opacity: 0;
@@ -438,10 +349,6 @@ html[lang='ar'][data-theme='fata'] #home nav button {
 :root:not([data-theme='runs']) .back-home {
   color: var(--violet);
   border-color: var(--violet);
-}
-.themes .motif:not([data-art='runs'])::before {
-  height: calc(100% + 55px);
-  top: -15px;
 }
 [data-theme='p5'] #home nav button {
   animation-name: cutIn;

@@ -10,9 +10,11 @@ Extract the ZIP to a folder you can write to and open `runs.exe`. Requires Windo
 
 ## Using runs
 
-Click the gear to try the original purple theme or four designs inspired by Persona 5, Persona 4, Persona 3 and The House in Fata Morgana. The theme changes instantly and stays selected when you reopen runs.
+Click the gear to try the original purple theme or four designs inspired by Persona 5, Persona 4 Golden, Persona 3 Reload and The House in Fata Morgana. The theme changes instantly and stays selected when you reopen runs.
 
-The illustrated themes open an animated menu. Select a section with the mouse or the arrow keys and Enter. Use Esc or the back arrow to return. The original runs theme opens directly to Logon. The artwork is adapted from reference images for this unofficial project.
+The illustrated themes open an animated menu. Select a section with the mouse or the arrow keys and Enter. Use Esc or the back arrow to return. The original runs theme opens directly to Logon. Each of the five tabs changes the scene. The menus use native runs controls styled after the games. Motion comes from transitions on still images.
+
+Opening Settings requests four preview images. Choosing a game theme loads five more images. They come from [ATLUS](https://persona.atlus.com/p5r/), [Persona 3 Reload](https://p3re.jp/) and the publishers’ [Persona 4 Golden](https://store.steampowered.com/app/1113000/) and [Fata Morgana](https://store.steampowered.com/app/303310/) Steam galleries. The hosts receive normal HTTPS requests without startup entries. Files are checked against [the image manifest](ui/gallery.json) and cached in `%LOCALAPPDATA%\runs\Art`. Offline, uncached scenes use theme colors. This unofficial project is unaffiliated with the publishers. Artwork belongs to its respective owners.
 
 Use **−** to minimize to the Windows system tray. Click the runs icon near the clock to restore the window. **×** quits the app.
 

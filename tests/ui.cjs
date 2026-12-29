@@ -72,6 +72,11 @@ function mock() {
   window.nextError = ''
   window.delay = 14
   window.runsRequest = async (key, cmd, id, desired) => {
+    if (cmd === 'art') {
+      if (window.fixture) window.fixture(id).then((src) => window.receiveArt(id, src))
+      else window.receiveArt(id, '')
+      return true
+    }
     calls.push({ key, cmd, id, desired })
     if (['exit', 'minimize', 'drag', 'maximize'].includes(cmd)) return true
     if (cmd === 'checkRelease') {
@@ -121,6 +126,14 @@ async function main() {
       if (e.type() === 'error') errors.push(e.text())
     })
     p.setDefaultTimeout(3500)
+    if (process.env.RUNS_ART_TEST) {
+      const gallery = require('../ui/gallery.json')
+      await p.exposeFunction('fixture', (id) => {
+        const pic = gallery[id]
+        const image = fs.readFileSync(process.env.RUNS_ART_TEST + '/' + pic.Digest)
+        return 'data:' + pic.MIME + ';base64,' + image.toString('base64')
+      })
+    }
     await p.evaluate(mock)
     await p.setContent(html)
     await p.waitForSelector('.row')
@@ -241,6 +254,12 @@ async function main() {
         await done()
         await p.waitForTimeout(350)
         await capture('list-' + theme)
+        for (const key of ['running', 'tasks', 'services', 'drivers', 'logon']) {
+          await click('.strip [data-kind=' + key + ']')
+          await done()
+          assert.equal(await p.getAttribute('#art', 'data-scene'), theme + '-' + key)
+          if (process.env.RUNS_ART_TEST) await p.waitForSelector('#art img.visible')
+        }
         await p.keyboard.press('Escape')
       }
       await click('[data-do=settings]')

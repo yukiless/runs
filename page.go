@@ -41,7 +41,7 @@ func renderPage(token string, settings Settings) string {
 	).Replace(asset("style.css"))
 	return strings.NewReplacer(
 		"__BUILD__", string(build),
-		"__STYLE__", style+asset("themes.css")+strings.ReplaceAll(asset("navigation.css"), "__SCENES__", base64.StdEncoding.EncodeToString([]byte(asset("scenes.webp")))),
+		"__STYLE__", style+asset("themes.css")+asset("navigation.css")+asset("gallery.css"),
 		"__ICONS__", asset("icons.js"),
 		"__STRINGS__", asset("languages.js"),
 		"__APP__", strings.ReplaceAll(asset("app.js"), "__NAVIGATION__", asset("navigation.js")),

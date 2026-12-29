@@ -13,11 +13,22 @@ function chooseMenu(index, focus = false) {
   })
   $('#caption').textContent = t(homeKeys[cursor])
 }
+function shortLabels() {
+  return model.language === 'ar'
+    ? ['الدخول', 'التطبيقات', 'المهام', 'الخدمات', 'التعريفات', 'الإعدادات', 'خروج']
+    : ['Logon', 'Apps', 'Tasks', 'Services', 'Drivers', 'Settings', 'Exit']
+}
+function sectionStrip() {
+  if (!themed()) return ''
+  return `<nav class="strip" aria-label="${t('menuLabel')}">${Object.keys(sections)
+    .map(
+      (key, i) =>
+        `<button data-kind="${key}" aria-label="${t(key)}" aria-current="${key === selected() ? 'page' : 'false'}"><span>${shortLabels()[i]}</span></button>`,
+    )
+    .join('')}</nav>`
+}
 function drawHome() {
-  const labels =
-    model.language === 'ar'
-      ? ['الدخول', 'التطبيقات', 'المهام', 'الخدمات', 'التعريفات', 'الإعدادات', 'خروج']
-      : ['Logon', 'Apps', 'Tasks', 'Services', 'Drivers', 'Settings', 'Exit']
+  const labels = shortLabels()
   const paper = root.dataset.theme === 'p5' && model.language === 'en'
   home.innerHTML = `<nav aria-label="${t('menuLabel')}">${homeKeys
     .map((key, i) => {
@@ -38,6 +49,7 @@ function menuMode(value) {
   const on = value && themed()
   root.classList.toggle('at-home', on)
   home.hidden = !on
+  scene(on ? 'home' : selected())
   if (on) {
     drawHome()
     if (!dialog.open) chooseMenu(cursor, true)
@@ -55,7 +67,7 @@ function goTo(key) {
   if (!Object.hasOwn(sections, key)) return
   menuMode(false)
   send('scan', key)
-  $('#choose').focus({ preventScroll: true })
+  $('.strip [aria-current=page]')?.focus({ preventScroll: true })
 }
 home.addEventListener('pointerover', (e) => {
   const b = e.target.closest('[data-route]')

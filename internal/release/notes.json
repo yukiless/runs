@@ -1,5 +1,43 @@
 [
   {
+    "version": "1.5.0",
+    "items": [
+      {
+        "icon": "layers",
+        "en": {
+          "title": "Official artwork",
+          "body": "Four themes use official artwork and screenshots, including Persona 4 Golden. Opening Settings downloads previews. Selecting a theme caches its scenes for offline use."
+        },
+        "ar": {
+          "title": "صور رسمية",
+          "body": "الثيمات الأربعة تستخدم رسومات ولقطات رسمية، منها Persona 4 Golden. تُحمّل المعاينات عند فتح الإعدادات وتُحفظ صور الثيم على جهازك عند اختياره."
+        }
+      },
+      {
+        "icon": "layout-grid",
+        "en": {
+          "title": "A scene for each section",
+          "body": "Switch sections from the new tabs. Each section has its own image with a short entrance animation."
+        },
+        "ar": {
+          "title": "صورة لكل قسم",
+          "body": "تنقّل بين الأقسام من الشريط الجديد. لكل قسم صورة مختلفة وحركة عند فتحه."
+        }
+      },
+      {
+        "icon": "check",
+        "en": {
+          "title": "Matching colors",
+          "body": "Generic app icons and controls now follow your theme. Protected entries stay red."
+        },
+        "ar": {
+          "title": "ألوان متناسقة",
+          "body": "أيقونات التطبيقات العامة وأزرار التحكم تتبع لون الثيم. العناصر المحمية تبقى باللون الأحمر."
+        }
+      }
+    ]
+  },
+  {
     "version": "1.4.0",
     "items": [
       {

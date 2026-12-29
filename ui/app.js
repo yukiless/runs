@@ -164,7 +164,8 @@ function header() {
 }
 
 function toolbar(value = '') {
-  $('#bar').innerHTML = `<div class="category">
+  if (!inMenu() && $('#art').dataset.scene) scene(selected())
+  $('#bar').innerHTML = `${sectionStrip()}<div class="category">
  <button id="choose" data-do="choose" aria-expanded="false" aria-controls="menu">${icon(sections[selected()], 18)}<span>${t(selected())}</span>${icon('chevron-down', 16)}</button>
  <div id="menu" hidden>${Object.entries(sections)
    .map(
@@ -506,7 +507,7 @@ document.addEventListener('click', (event) => {
   if (d.kind) {
     closeMenu()
     if (d.kind !== model.section && !active) send('scan', d.kind)
-    $('#choose').focus()
+    $(themed() ? '.strip [aria-current=page]' : '#choose').focus()
     return
   }
   switch (d.do) {
@@ -600,7 +601,7 @@ document.addEventListener('keydown', (event) => {
   } else if (event.key === 'Escape') {
     if (!$('#menu').hidden) {
       closeMenu()
-      $('#choose').focus()
+      $(themed() ? '.strip [aria-current=page]' : '#choose').focus()
     } else if ($('input').value) {
       $('input').value = ''
       paint(true)
