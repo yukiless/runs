@@ -113,6 +113,16 @@ func TestLatest(t *testing.T) {
 				resp.Body = io.NopCloser(bytes.NewReader(body))
 				return resp, nil
 			})
+			if name == "valid" {
+				offer, err := c.Check(context.Background())
+				if err != nil || offer == nil || offer.Version != u.Version || calls != 1 {
+					t.Fatal("check must only read metadata")
+				}
+				update, err := c.Download(context.Background(), offer)
+				if err != nil || update == nil || !bytes.Equal(update.Binary, u.Binary) {
+					t.Fatal("approved update failed", err)
+				}
+			}
 			got, err := c.Latest(context.Background())
 			switch name {
 			case "valid":

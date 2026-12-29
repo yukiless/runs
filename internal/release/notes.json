@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.5.1",
+    "items": [
+      {
+        "icon": "refresh-cw",
+        "en": { "title": "Choose when to update", "body": "At startup, runs checks for a new version. Choose Update now to download it or Later to skip this launch." },
+        "ar": { "title": "اختر وقت التحديث", "body": "عند التشغيل يفحص runs توفر إصدار جديد. اختر «حدّث الآن» للتنزيل أو «لاحقًا» للتأجيل." }
+      },
+      {
+        "icon": "check",
+        "en": { "title": "Restart from the app", "body": "Once the update is verified and installed, restart runs with one click. Your preferences stay in place." },
+        "ar": { "title": "إعادة التشغيل من التطبيق", "body": "بعد التحقق من التحديث وتثبيته، أعد تشغيل runs بضغطة واحدة. إعداداتك محفوظة." }
+      }
+    ]
+  },
+  {
     "version": "1.5.0",
     "items": [
       {

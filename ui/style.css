@@ -868,3 +868,56 @@ dialog.patch {
     gap: 10px;
   }
 }
+dialog.upgrade {
+  width: min(414px, 92vw);
+  padding: 26px;
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--edge));
+  background: linear-gradient(130deg, var(--shade), var(--card) 62%) !important;
+}
+.upgrade-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: var(--violet);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--shade);
+  margin-bottom: 20px;
+}
+#upgrade-title {
+  display: block;
+  font-size: 23px;
+}
+.upgrade .edition {
+  margin: 12px 0;
+  text-align: match-parent;
+  font-size: 14px;
+  color: var(--sub);
+}
+.edition b {
+  color: var(--violet);
+}
+.upgrade p {
+  font-size: 14px;
+  margin: 14px 0 22px;
+}
+.upgrade-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+}
+.upgrade-actions button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--shade);
+  font-weight: 600;
+  min-height: 42px;
+}
+.upgrade-actions .primary {
+  background: var(--accent);
+  color: var(--on);
+}
+.upgrade-actions button:hover {
+  filter: brightness(1.2);
+}

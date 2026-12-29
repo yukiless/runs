@@ -344,19 +344,85 @@ function paintRelease() {
   if (!area) return
   area.querySelector('[role=status]').textContent = releaseText()
   const check = area.querySelector('button')
-  check.disabled = releaseStatus.status === 'checkingRelease'
+  check.disabled = ['checkingRelease', 'downloadingRelease'].includes(releaseStatus.status)
   check.hidden = releaseStatus.status === 'installedRelease'
   check.querySelector('svg').classList.toggle('spin', check.disabled)
 }
 
+let offerPending = false
+
+function promptRelease() {
+  if (dialog.open && !dialog.classList.contains('upgrade') && !dialog.querySelector('#release'))
+    return
+  offerPending = false
+  const { status, version } = releaseStatus
+  const available = status === 'availableRelease'
+  const ready = status === 'installedRelease'
+  const working = status === 'downloadingRelease'
+  const action = available ? 'installRelease' : ready ? 'restartRelease' : 'checkRelease'
+  const title = available
+    ? 'updateTitle'
+    : ready
+      ? 'updateReady'
+      : working
+        ? 'updatingTitle'
+        : 'updateFailed'
+  dialog.className = 'upgrade'
+  dialog.lang = model.language
+  dialog.dir = root.dir
+  dialog.removeAttribute('aria-label')
+  dialog.setAttribute('aria-labelledby', 'upgrade-title')
+  dialog.setAttribute('aria-describedby', 'upgrade-message')
+  dialog.innerHTML = `<div class="upgrade-mark">${icon(ready ? 'check' : 'refresh-cw', 24)}</div>
+ <strong id="upgrade-title">${t(title)}</strong>
+ ${version ? `<div class="edition" dir="ltr">runs v${esc(build.version)} → <b>v${esc(version)}</b></div>` : ''}
+ <p id="upgrade-message" role="status">${esc(releaseText())}</p>
+ <div class="upgrade-actions">
+ <button data-do="dismiss">${t(working ? 'hideUpdate' : 'laterRelease')}</button>
+ ${working ? '' : `<button class="primary" data-do="${action}">${t(action)}</button>`}
+ </div>`
+  if (!dialog.open) dialog.showModal()
+  dialog.querySelector('[data-do=dismiss]').focus()
+}
+
+dialog.addEventListener('close', () => {
+  if (!dialog.open) dialog.removeAttribute('aria-describedby')
+  if (offerPending) promptRelease()
+})
+
+async function installRelease() {
+  if (releaseStatus.status !== 'availableRelease') return
+  const version = releaseStatus.version
+  releaseStatus = { status: 'downloadingRelease', version }
+  promptRelease()
+  try {
+    if (await window.runsRequest(token, 'installRelease', version, '')) return
+  } catch {}
+  window.receiveRelease({ status: 'unavailableRelease', version: '' })
+}
+
 window.receiveRelease = (result) => {
+  const installing = releaseStatus.status === 'downloadingRelease'
   releaseStatus = result
   paintRelease()
-  if (result.status === 'installedRelease' && !dialog.open) show(releaseText())
+  if (result.status === 'availableRelease' || installing) {
+    offerPending = true
+    promptRelease()
+  } else if (dialog.open && dialog.classList.contains('upgrade')) {
+    if (result.status === 'currentRelease') {
+      dialog.close()
+      show(releaseText())
+    } else promptRelease()
+  }
 }
 
 async function checkRelease() {
-  if (!build.updates || releaseStatus.status === 'installedRelease') return
+  if (!build.updates || ['installedRelease', 'downloadingRelease'].includes(releaseStatus.status))
+    return
+  if (dialog.open && dialog.classList.contains('upgrade')) {
+    dialog.querySelector('p').textContent = t('checkingRelease')
+    dialog.querySelector('[data-do=checkRelease]').disabled = true
+  }
   releaseStatus = { status: 'checkingRelease', version: '' }
   paintRelease()
   try {
@@ -403,6 +469,7 @@ dialog.addEventListener('close', () => {
 })
 
 function about() {
+  dialog.removeAttribute('aria-describedby')
   dialog.className = ''
   dialog.removeAttribute('aria-labelledby')
   dialog.setAttribute('aria-label', t('about'))
@@ -524,6 +591,15 @@ document.addEventListener('click', (event) => {
       break
     case 'exit':
       windowAction('exit')
+      break
+    case 'installRelease':
+      installRelease()
+      break
+    case 'restartRelease':
+      if (releaseStatus.status === 'installedRelease')
+        window.runsRequest(token, 'restartRelease', '', '').then((ok) => {
+          if (!ok) show(t('restartBusy'))
+        })
       break
     case 'checkRelease':
       checkRelease()

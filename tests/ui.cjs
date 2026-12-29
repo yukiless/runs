@@ -2,7 +2,7 @@ const fs = require('node:fs')
 const assert = require('node:assert/strict')
 const { chromium } = require('playwright')
 const html = fs.readFileSync(process.env.RUNS_UI_PATH, 'utf8')
-function mock() {
+function mock(language = 'en') {
   const entries = []
   function add(
     name,
@@ -67,7 +67,7 @@ function mock() {
       'driver',
       'drivers',
     )
-  const model = { section: 'logon', language: 'en', issues: [] }
+  const model = { section: 'logon', language, issues: [] }
   window.calls = []
   window.nextError = ''
   window.delay = 14
@@ -79,12 +79,24 @@ function mock() {
     }
     calls.push({ key, cmd, id, desired })
     if (['exit', 'minimize', 'drag', 'maximize'].includes(cmd)) return true
+    if (cmd === 'restartRelease') return true
+    if (cmd === 'installRelease') {
+      setTimeout(
+        () =>
+          window.receiveRelease({
+            status: window.installResult || 'installedRelease',
+            version: id,
+          }),
+        80,
+      )
+      return true
+    }
     if (cmd === 'checkRelease') {
       setTimeout(
         () =>
           window.receiveRelease({
             status: window.resultStatus || 'currentRelease',
-            version: '1.2.11',
+            version: window.testVersion || '1.2.11',
           }),
         window.delay,
       )
@@ -450,6 +462,55 @@ async function main() {
     assert.deepEqual(issues, [])
     await click('[data-do=exit]')
     assert.equal(await p.evaluate(() => window.calls.at(-1).cmd), 'exit')
+    const downloads = () =>
+      p.evaluate(() => window.calls.filter((c) => c.cmd === 'installRelease').length)
+    for (const lang of ['en', 'ar']) {
+      await p.goto('about:blank')
+      await p.evaluate(mock, lang)
+      await p.evaluate(() => {
+        window.resultStatus = 'availableRelease'
+        window.testVersion = '1.5.2'
+      })
+      let doc = html
+        .replace('"updates":false', '"updates":true')
+        .replace('<html lang="en"', '<html lang="' + lang + '"')
+      if (lang === 'en') doc = doc.replace('"showNotes":true', '"showNotes":false')
+      await p.setContent(doc)
+      if (lang === 'ar') {
+        await p.waitForSelector('dialog.patch[open]')
+        await p.waitForFunction(() => releaseStatus.status === 'availableRelease')
+        await click('[data-do=gotIt]')
+      }
+      await p.waitForSelector('dialog.upgrade[open]')
+      assert.equal(await downloads(), 0)
+      assert.equal(await p.getAttribute('dialog', 'lang'), lang)
+      await capture('Update-' + lang)
+      await click('dialog [data-do=dismiss]')
+      assert.equal(await downloads(), 0)
+      await click('[data-do=about]')
+      await click('[data-do=checkRelease]')
+      await p.waitForSelector('[data-do=installRelease]')
+      await p.evaluate(() => {
+        window.installResult = 'invalidRelease'
+      })
+      await click('[data-do=installRelease]')
+      await p.waitForSelector('dialog.upgrade [data-do=checkRelease]')
+      assert.equal(await downloads(), 1)
+      await p.evaluate(() => {
+        window.installResult = 'installedRelease'
+      })
+      await click('dialog.upgrade [data-do=checkRelease]')
+      await click('[data-do=installRelease]')
+      await p.waitForSelector('[data-do=restartRelease]')
+      assert.equal(await downloads(), 2)
+      assert.equal(
+        await p.evaluate(() => window.calls.filter((c) => c.cmd === 'installRelease').at(-1).id),
+        '1.5.2',
+      )
+      await click('[data-do=restartRelease]')
+      assert.equal(await p.evaluate(() => window.calls.at(-1).cmd), 'restartRelease')
+    }
+    assert.deepEqual(errors, [])
     console.log(
       'Header drag, double-click, control isolation, switches, keyboard, search, rescan, failed write, fast toggles, close, language, safety, patch notes, version history, language isolation and sizing checks passed',
     )

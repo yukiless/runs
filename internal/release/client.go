@@ -117,12 +117,25 @@ func (c Client) download(ctx context.Context, assets []asset, name string, limit
 	return b, nil
 }
 
+type Offer struct {
+	Version string
+	assets  []asset
+}
+
 func (c Client) Latest(ctx context.Context) (*Update, error) {
+	offer, err := c.Check(ctx)
+	if err != nil || offer == nil {
+		return nil, err
+	}
+	return c.Download(ctx, offer)
+}
+
+func (c Client) Check(ctx context.Context) (*Offer, error) {
 	current, err := Parse(c.Version)
 	if err != nil || !c.Enabled() {
 		return nil, ErrInvalid
 	}
-	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
 	raw, err := c.get(ctx, "latest", 1<<20)
 	if err != nil {
@@ -140,11 +153,21 @@ func (c Client) Latest(ctx context.Context) (*Update, error) {
 	if slices.Compare(next[:], current[:]) <= 0 {
 		return nil, nil
 	}
-	sig, err := c.download(ctx, meta.Assets, Signature, ed25519.SignatureSize)
+	return &Offer{Version: version, assets: meta.Assets}, nil
+}
+
+func (c Client) Download(ctx context.Context, offer *Offer) (*Update, error) {
+	if offer == nil || !c.Enabled() {
+		return nil, ErrInvalid
+	}
+	version := offer.Version
+	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
+	defer cancel()
+	sig, err := c.download(ctx, offer.assets, Signature, ed25519.SignatureSize)
 	if err != nil {
 		return nil, err
 	}
-	binary, err := c.download(ctx, meta.Assets, Asset, MaxSize)
+	binary, err := c.download(ctx, offer.assets, Asset, MaxSize)
 	if err != nil {
 		return nil, err
 	}

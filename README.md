@@ -24,7 +24,7 @@ Use **−** to minimize to the Windows system tray. Click the runs icon near the
 
 ## Updates
 
-The release build checks GitHub when it opens. It verifies the download and the project's Ed25519 signature before replacing the executable. Reopen runs to use the new version. The previous copy stays alongside it as `runs.exe.previous`.
+The release build checks GitHub for a newer version at startup. Choose **Update now** to download it or **Later** to skip this launch. It verifies the download and the project's Ed25519 signature before replacing the executable. Choose **Restart runs** or reopen the app later to use the new version. The previous copy stays alongside it as `runs.exe.previous`.
 
 After an update, **What’s new** appears once when you open the new version. Click the **runs** logo and choose **What’s new** to revisit any version. You can read the notes in English or Arabic, even offline.
 

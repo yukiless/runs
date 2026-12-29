@@ -122,7 +122,18 @@ func (a *app) request(token, cmd, id, desired string) bool {
 		return true
 	}
 	if cmd == "checkRelease" {
-		return a.checkRelease()
+		return a.requestRelease(false, "")
+	}
+	if cmd == "installRelease" {
+		return a.requestRelease(true, id)
+	}
+	if cmd == "restartRelease" {
+		if !a.updater.installed.Load() || !a.busy.CompareAndSwap(false, true) {
+			return false
+		}
+		a.updater.restart = true
+		a.view.Dispatch(a.view.Destroy)
+		return true
 	}
 	if a.windowAction(cmd) {
 		return true
@@ -149,7 +160,13 @@ func main() {
 		alert("runs is already open or unavailable in this session.")
 		return
 	}
-	defer windows.CloseHandle(mutex)
+	var restart func()
+	defer func() {
+		windows.CloseHandle(mutex)
+		if restart != nil {
+			restart()
+		}
+	}()
 	if version, err := webviewloader.GetInstalledVersion(); err != nil || version == "" {
 		alert("runs requires Microsoft Edge WebView2 Runtime. Install the Evergreen Runtime from Microsoft and reopen runs.")
 		return
@@ -212,4 +229,7 @@ func main() {
 	defer a.tray.remove()
 	a.view.SetHtml(renderPage(a.token, a.settings))
 	a.view.Run()
+	if a.updater.restart {
+		restart = a.updater.reopen
+	}
 }
