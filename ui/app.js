@@ -147,6 +147,7 @@ const title = (e) =>
     .filter((v, i, a) => a.indexOf(v) === i)
     .join('\n')
 
+__NAVIGATION__
 function header() {
   const ar = model.language === 'ar'
   document.documentElement.lang = model.language
@@ -154,6 +155,7 @@ function header() {
   $('header').innerHTML =
     `<button data-do="about" class="brand" dir="ltr" title="${t('about')}">${logomark}runs</button>
  <div class="actions">
+ <button class="tool back-home" data-do="home" title="${t('menuLabel')}" aria-label="${t('menuLabel')}">${icon(ar ? 'chevron-right' : 'chevron-left', 20)}</button>
  <button class="tool" data-do="settings" title="${t('settings')}" aria-label="${t('settings')}">${icon('settings', 18)}</button>
  <button class="tool" data-do="scan" title="${t('refresh')} (F5)" aria-label="${t('refresh')}">${icon('refresh-cw', 18)}</button>
  <button class="tool minimize" data-do="minimize" title="${t('minimize')}" aria-label="${t('minimize')}">${icon('minus', 20)}</button>
@@ -310,6 +312,7 @@ window.receive = (data) => {
   if (changedLanguage) {
     header()
     toolbar(query)
+    if (inMenu()) drawHome()
     if (dialog.open && dialog.classList.contains('preferences')) settings()
   }
   if (last?.cmd === 'theme' && !commands.some((c) => c.cmd === 'theme'))
@@ -463,6 +466,10 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('.category')) closeMenu()
   if (!b || b.disabled) return
   const d = b.dataset
+  if (d.route) {
+    goTo(d.route)
+    return
+  }
   if (d.themeChoice) {
     if (d.themeChoice !== document.documentElement.dataset.theme) {
       applyTheme(d.themeChoice)
@@ -503,6 +510,9 @@ document.addEventListener('click', (event) => {
     return
   }
   switch (d.do) {
+    case 'home':
+      menuMode(true)
+      break
     case 'choose':
       if (active) return
       $('#menu').hidden = !$('#menu').hidden
@@ -579,6 +589,7 @@ document.addEventListener('input', (e) => {
 })
 document.addEventListener('keydown', (event) => {
   if (dialog.open) return
+  if (menuKey(event)) return
   if (event.key === 'F5' || (event.ctrlKey && event.code === 'KeyR')) {
     event.preventDefault()
     if (!active) send('scan', model.section)
@@ -593,14 +604,16 @@ document.addEventListener('keydown', (event) => {
     } else if ($('input').value) {
       $('input').value = ''
       paint(true)
-    } else windowAction('exit')
+    } else if (themed() && !inMenu()) {
+      menuMode(true)
+    } else if (!inMenu()) windowAction('exit')
   }
 })
 for (const event of ['drop', 'dragover', 'dragstart'])
   document.addEventListener(event, (e) => e.preventDefault())
-applyTheme(document.documentElement.dataset.theme)
 header()
 toolbar()
+applyTheme(document.documentElement.dataset.theme)
 send('scan', 'logon')
 checkRelease()
 if (build.showNotes) {

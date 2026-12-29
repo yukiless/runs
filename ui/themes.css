@@ -272,7 +272,7 @@ dialog.preferences {
   height: 68px;
   margin-bottom: 10px;
 }
-.themes span {
+.themes span:not(.motif) {
   padding-inline: 11px 0;
   font-size: 12.5px;
   font-weight: 600;
@@ -313,7 +313,7 @@ dialog.preferences {
 .themes button:first-child span {
   font-size: 15px;
 }
-.preferences[dir='rtl'] .themes span {
+.preferences[dir='rtl'] .themes span:not(.motif) {
   text-align: right;
   padding: 0 11px 0 0;
 }
@@ -349,7 +349,7 @@ dialog.preferences {
     min-width: 60px;
     padding: 6px 9px;
   }
-  .themes span {
+  .themes span:not(.motif) {
     font-size: 12px;
   }
 }

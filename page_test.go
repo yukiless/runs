@@ -12,7 +12,7 @@ func TestPage(t *testing.T) {
 		if !strings.Contains(page, `<html lang="`+lang+`" data-theme="runs">`) || !strings.Contains(page, `nonce="test"`) || !strings.Contains(page, `default-src 'none'`) {
 			t.Fatal("missing document configuration")
 		}
-		for _, key := range []string{"__BUILD__", "__APP__", "__STYLE__", "__THEME__", "__THEMES__", "__ARABIC__", "__ICONS__", "__INTER__", "__TOKEN__", "__LANG__", "__MARK__", "__PATCH_ART__", "__NOTICES__", "__STRINGS__"} {
+		for _, key := range []string{"__BUILD__", "__APP__", "__STYLE__", "__THEME__", "__THEMES__", "__NAVIGATION__", "__SCENES__", "__ARABIC__", "__ICONS__", "__INTER__", "__TOKEN__", "__LANG__", "__MARK__", "__PATCH_ART__", "__NOTICES__", "__STRINGS__"} {
 			if strings.Contains(page, key) {
 				t.Fatal(key)
 			}

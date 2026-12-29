@@ -12,6 +12,8 @@ Extract the ZIP to a folder you can write to and open `runs.exe`. Requires Windo
 
 Click the gear to try the original purple theme or four designs inspired by Persona 5, Persona 4, Persona 3 and The House in Fata Morgana. The theme changes instantly and stays selected when you reopen runs.
 
+The illustrated themes open an animated menu. Select a section with the mouse or the arrow keys and Enter. Use Esc or the back arrow to return. The original runs theme opens directly to Logon. The artwork is adapted from reference images for this unofficial project.
+
 Use **−** to minimize to the Windows system tray. Click the runs icon near the clock to restore the window. **×** quits the app.
 
 - **Logon** lets you change supported startup apps for your Windows account. Changes apply at the next sign-in.

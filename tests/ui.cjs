@@ -227,7 +227,22 @@ async function main() {
       assert.equal(await p.getAttribute('html', 'data-theme'), theme)
       await done()
       await click('[data-do=dismiss]')
-      await capture('theme-' + theme)
+      if (theme !== 'runs') {
+        await p.waitForSelector('#home nav')
+        await p.waitForTimeout(710)
+        await capture('theme-' + theme)
+        await p.keyboard.press('ArrowDown')
+        assert.equal(await p.getAttribute('#home .picked', 'data-route'), 'running')
+        await p.keyboard.press('Enter')
+        await done()
+        assert.equal(await p.textContent('#choose span'), 'Running apps')
+        await p.keyboard.press('Escape')
+        await click('[data-route=logon]')
+        await done()
+        await p.waitForTimeout(350)
+        await capture('list-' + theme)
+        await p.keyboard.press('Escape')
+      }
       await click('[data-do=settings]')
       assert.equal(
         await p.getAttribute('[data-theme-choice=' + theme + ']', 'aria-pressed'),

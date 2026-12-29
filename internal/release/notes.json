@@ -1,5 +1,43 @@
 [
   {
+    "version": "1.4.0",
+    "items": [
+      {
+        "icon": "layers",
+        "en": {
+          "title": "Four illustrated menus",
+          "body": "Each game theme now opens with its own full-screen artwork, lettering and animated selection."
+        },
+        "ar": {
+          "title": "أربع قوائم برسومات جديدة",
+          "body": "كل ثيم من ثيمات الألعاب له خلفية بملء النافذة وخطوط وحركات تحديد خاصة فيه."
+        }
+      },
+      {
+        "icon": "layout-grid",
+        "en": {
+          "title": "Jump to a section",
+          "body": "Click a section or use the arrow keys and Enter. Press Esc or the back arrow to return to the menu."
+        },
+        "ar": {
+          "title": "تنقّل بين الأقسام",
+          "body": "اضغط على القسم أو استخدم الأسهم وEnter. للرجوع للقائمة اضغط Esc أو سهم الرجوع."
+        }
+      },
+      {
+        "icon": "settings",
+        "en": {
+          "title": "Choose your layout",
+          "body": "Pick a theme in Settings. The original purple runs theme still opens directly to your startup apps."
+        },
+        "ar": {
+          "title": "اختر واجهتك",
+          "body": "اختر الثيم من الإعدادات. الثيم البنفسجي الأصلي يفتح قائمة برامج تسجيل الدخول مباشرة."
+        }
+      }
+    ]
+  },
+  {
     "version": "1.3.0",
     "items": [
       {

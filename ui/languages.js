@@ -1,4 +1,7 @@
 const strings = {
+  menuLabel: ['Main menu', 'القائمة الرئيسية'],
+  browse: ['Select', 'تنقّل'],
+  confirm: ['Confirm', 'تأكيد'],
   settings: ['Settings', 'الإعدادات'],
   language: ['Language', 'اللغة'],
   themes: ['Theme', 'الثيم'],
