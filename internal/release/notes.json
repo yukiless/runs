@@ -8,6 +8,11 @@
         "ar": { "title": "اختر وقت التحديث", "body": "عند التشغيل يفحص runs توفر إصدار جديد. اختر «حدّث الآن» للتنزيل أو «لاحقًا» للتأجيل." }
       },
       {
+        "icon": "activity",
+        "en": { "title": "One-click updates", "body": "Click Check for updates in the top bar to find and install the latest signed version." },
+        "ar": { "title": "التحديث بضغطة واحدة", "body": "اضغط «البحث عن تحديثات» أعلى النافذة لفحص أحدث إصدار موقّع وتثبيته مباشرة." }
+      },
+      {
         "icon": "check",
         "en": { "title": "Restart from the app", "body": "Once the update is verified and installed, restart runs with one click. Your preferences stay in place." },
         "ar": { "title": "إعادة التشغيل من التطبيق", "body": "بعد التحقق من التحديث وتثبيته، أعد تشغيل runs بضغطة واحدة. إعداداتك محفوظة." }

@@ -28,7 +28,7 @@ The release build checks GitHub for a newer version at startup. Choose **Update 
 
 After an update, **What’s new** appears once when you open the new version. Click the **runs** logo and choose **What’s new** to revisit any version. You can read the notes in English or Arabic, even offline.
 
-Click the **runs** logo to check manually. The app keeps your startup list and settings on your PC. Update requests go to GitHub and do not include your startup entries.
+Click **Check for updates** in the top bar to find and install the latest signed update immediately. The app keeps your startup list and settings on your PC. Update requests go to GitHub and do not include your startup entries.
 
 ## Building locally
 

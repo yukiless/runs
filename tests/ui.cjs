@@ -485,22 +485,26 @@ async function main() {
       assert.equal(await downloads(), 0)
       assert.equal(await p.getAttribute('dialog', 'lang'), lang)
       await capture('Update-' + lang)
+      if (lang === 'en') {
+        await click('[data-do=installRelease]')
+        await p.waitForSelector('[data-do=restartRelease]')
+        assert.equal(await downloads(), 1)
+        await click('[data-do=restartRelease]')
+        continue
+      }
       await click('dialog [data-do=dismiss]')
       assert.equal(await downloads(), 0)
-      await click('[data-do=about]')
-      await click('[data-do=checkRelease]')
-      await p.waitForSelector('[data-do=installRelease]')
+      await capture('UpdateButton-' + lang)
       await p.evaluate(() => {
         window.installResult = 'invalidRelease'
       })
-      await click('[data-do=installRelease]')
+      await click('header [data-do=updateNow]')
       await p.waitForSelector('dialog.upgrade [data-do=checkRelease]')
       assert.equal(await downloads(), 1)
       await p.evaluate(() => {
         window.installResult = 'installedRelease'
       })
       await click('dialog.upgrade [data-do=checkRelease]')
-      await click('[data-do=installRelease]')
       await p.waitForSelector('[data-do=restartRelease]')
       assert.equal(await downloads(), 2)
       assert.equal(

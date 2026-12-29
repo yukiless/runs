@@ -155,12 +155,14 @@ function header() {
   $('header').innerHTML =
     `<button data-do="about" class="brand" dir="ltr" title="${t('about')}">${logomark}runs</button>
  <div class="actions">
+ ${build.updates ? `<button class="language update-button" data-do="updateNow"></button>` : ''}
  <button class="tool back-home" data-do="home" title="${t('menuLabel')}" aria-label="${t('menuLabel')}">${icon(ar ? 'chevron-right' : 'chevron-left', 20)}</button>
  <button class="tool" data-do="settings" title="${t('settings')}" aria-label="${t('settings')}">${icon('settings', 18)}</button>
  <button class="tool" data-do="scan" title="${t('refresh')} (F5)" aria-label="${t('refresh')}">${icon('refresh-cw', 18)}</button>
  <button class="tool minimize" data-do="minimize" title="${t('minimize')}" aria-label="${t('minimize')}">${icon('minus', 20)}</button>
  <button class="tool exit" data-do="exit" title="${t('exit')} (Esc)" aria-label="${t('exit')}">${icon('x', 21)}</button>
  </div>`
+  paintRelease()
 }
 
 function toolbar(value = '') {
@@ -340,6 +342,22 @@ function releaseText() {
 }
 
 function paintRelease() {
+  const quick = $('[data-do=updateNow]')
+  if (quick) {
+    const state = releaseStatus.status
+    const ready = state === 'installedRelease'
+    quick.disabled = ['checkingRelease', 'downloadingRelease'].includes(state)
+    const label = ready
+      ? 'restartRelease'
+      : state === 'checkingRelease'
+        ? 'checkingShort'
+        : state === 'downloadingRelease'
+          ? 'updatingTitle'
+          : 'checkRelease'
+    quick.title = t(ready ? 'restartRelease' : 'updateHint')
+    quick.innerHTML = icon(ready ? 'check' : 'refresh-cw', 15) + '<span>' + t(label) + '</span>'
+    quick.querySelector('svg').classList.toggle('spin', quick.disabled)
+  }
   const area = $('#release')
   if (!area) return
   area.querySelector('[role=status]').textContent = releaseText()
@@ -350,6 +368,7 @@ function paintRelease() {
 }
 
 let offerPending = false
+let manualUpdate = false
 
 function promptRelease() {
   if (dialog.open && !dialog.classList.contains('upgrade') && !dialog.querySelector('#release'))
@@ -394,6 +413,7 @@ async function installRelease() {
   if (releaseStatus.status !== 'availableRelease') return
   const version = releaseStatus.version
   releaseStatus = { status: 'downloadingRelease', version }
+  paintRelease()
   promptRelease()
   try {
     if (await window.runsRequest(token, 'installRelease', version, '')) return
@@ -402,9 +422,16 @@ async function installRelease() {
 }
 
 window.receiveRelease = (result) => {
+  const manual = manualUpdate
+  manualUpdate = false
   const installing = releaseStatus.status === 'downloadingRelease'
   releaseStatus = result
   paintRelease()
+  if (manual && result.status === 'availableRelease') {
+    installRelease()
+    return
+  }
+  if (manual && !dialog.open && result.status !== 'installedRelease') show(releaseText())
   if (result.status === 'availableRelease' || installing) {
     offerPending = true
     promptRelease()
@@ -416,13 +443,14 @@ window.receiveRelease = (result) => {
   }
 }
 
-async function checkRelease() {
+async function checkRelease(manual = false) {
   if (!build.updates || ['installedRelease', 'downloadingRelease'].includes(releaseStatus.status))
     return
   if (dialog.open && dialog.classList.contains('upgrade')) {
     dialog.querySelector('p').textContent = t('checkingRelease')
     dialog.querySelector('[data-do=checkRelease]').disabled = true
   }
+  manualUpdate = manual
   releaseStatus = { status: 'checkingRelease', version: '' }
   paintRelease()
   try {
@@ -601,8 +629,12 @@ document.addEventListener('click', (event) => {
           if (!ok) show(t('restartBusy'))
         })
       break
+    case 'updateNow':
+      if (releaseStatus.status === 'installedRelease') promptRelease()
+      else checkRelease(true)
+      break
     case 'checkRelease':
-      checkRelease()
+      checkRelease(true)
       break
     case 'about':
       about()

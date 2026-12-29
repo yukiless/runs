@@ -82,6 +82,8 @@ const strings = {
     'Downloading and verifying the update…',
     'جارٍ تنزيل التحديث والتحقق من توقيعه…',
   ],
+  checkingShort: ['Checking…', 'جارٍ الفحص…'],
+  updateHint: ['Check and install the latest signed update', 'افحص التحديثات وثبّت أحدث إصدار موقّع'],
   checkRelease: ['Check for updates', 'البحث عن تحديثات'],
   checkingRelease: ['Checking GitHub for updates…', 'جارٍ البحث عن تحديثات في GitHub…'],
   currentRelease: ['You’re up to date.', 'عندك أحدث إصدار.'],
@@ -102,8 +104,8 @@ const strings = {
     'تعذّر تثبيت التحديث. جرّب نقل runs إلى مجلد تقدر تكتب فيه.',
   ],
   autoRelease: [
-    'runs checks at startup and asks before downloading updates.',
-    'يفحص runs التحديثات عند التشغيل ويطلب موافقتك قبل التنزيل.',
+    'At startup, runs asks before downloading. Checking manually installs any available update.',
+    'عند التشغيل يطلب runs موافقتك قبل التنزيل. الفحص اليدوي يثبّت التحديث المتاح مباشرة.',
   ],
   explain: [
     'Logon switches affect the next sign-in. Use Running apps to request a window close. Red locks protect sensitive items.',
