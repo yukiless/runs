@@ -146,6 +146,7 @@ async function main() {
     p.setDefaultTimeout(3500)
     if (process.env.RUNS_ART_TEST) {
       await p.exposeFunction('localScene', (id) => {
+        if (!id.startsWith('p4-')) return ''
         const file = __dirname + '/../ui/motion/' + id + '.webp'
         return fs.existsSync(file)
           ? 'data:image/webp;base64,' + fs.readFileSync(file).toString('base64')
@@ -153,6 +154,11 @@ async function main() {
       })
       const gallery = require('../ui/gallery.json')
       await p.exposeFunction('fixture', (id) => {
+        if (/^p[35]-/.test(id))
+          return (
+            'data:image/webp;base64,' +
+            fs.readFileSync(__dirname + '/../ui/motion/' + id + '.webp').toString('base64')
+          )
         const pic = gallery[id]
         const image = fs.readFileSync(process.env.RUNS_ART_TEST + '/' + pic.Digest)
         return 'data:' + pic.MIME + ';base64,' + image.toString('base64')
@@ -299,7 +305,14 @@ async function main() {
           await click('.strip [data-kind=' + key + ']')
           await done()
           assert.equal(await p.getAttribute('#art', 'data-scene'), theme + '-' + key)
-          if (process.env.RUNS_ART_TEST) await p.waitForSelector('#art img.visible')
+          if (process.env.RUNS_ART_TEST) {
+            await p.waitForSelector('#art .current-scene[data-route-art="' + key + '"] img.visible')
+            if (['p3', 'p5'].includes(theme)) {
+              const image = p.locator('#art .current-scene img')
+              assert.equal(await image.getAttribute('data-picture'), theme + '-' + key)
+              assert.equal(await image.evaluate((el) => el.naturalWidth), 1920)
+            }
+          }
         }
         await p.keyboard.press('Escape')
       }

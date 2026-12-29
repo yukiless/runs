@@ -39,3 +39,17 @@ func TestGoldenMedia(t *testing.T) {
 		}
 	}
 }
+
+func TestBundledStills(t *testing.T) {
+	seen := map[string]bool{}
+	for _, theme := range []string{"p3", "p5"} {
+		for _, section := range []string{"logon", "running", "tasks", "services", "drivers"} {
+			key := theme + "-" + section
+			data := packedScene(key)
+			if !strings.HasPrefix(data, "data:image/webp;base64,") || seen[data] || gallery[key].URL != "" || sceneMedia(t.TempDir(), key) != "" {
+				t.Fatal(key)
+			}
+			seen[data] = true
+		}
+	}
+}

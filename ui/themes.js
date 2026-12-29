@@ -30,13 +30,15 @@ window.receiveArt = (id, src) => {
   loadArt(id)
 }
 function artwork(id, section = 'home') {
-  const key = id + '-' + (id === 'p4' && section === 'home' ? 'logon' : section)
+  const key = id + '-' + (id.startsWith('p') && section === 'home' ? 'logon' : section)
   return `<span aria-hidden="true" class="motif" data-art="${id}">${id === 'runs' ? '' : `<img alt="" data-picture="${key}">`}</span>`
 }
 const clips = new Map()
 const requestedClips = new Set()
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 function sceneSource(theme, section) {
+  if (theme === 'p3' || theme === 'p5')
+    return { settings: 'logon', exit: 'running' }[section] || section
   if (theme === 'p4')
     return (
       {

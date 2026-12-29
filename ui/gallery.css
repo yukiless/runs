@@ -96,22 +96,6 @@
   );
   z-index: -1;
 }
-#art [data-art='p3'] img {
-  width: 95vh;
-  height: 143vh;
-  left: calc(17% - 47.5vh + var(--focus-offset, 0vh));
-  top: 1%;
-  object-fit: cover;
-  object-position: center top;
-}
-.at-home #art [data-art='p3']:is([data-route-art='logon'], [data-route-art='exit']) img {
-  height: 220vh;
-  width: 220vh;
-  top: auto;
-  bottom: -22vh;
-  left: calc(30% - 110vh);
-  rotate: 199deg;
-}
 [data-art='p4'] {
   background: linear-gradient(
     154deg,
@@ -186,20 +170,6 @@
   background: radial-gradient(circle, #fff 1.4px, transparent 1.6px) 0 0/7px 7px;
   clip-path: polygon(70% 0, 100% 0, 100% 90%, 84% 51%, 82% 78%, 72% 33%, 59% 49%);
   z-index: -1;
-}
-#art [data-art='p5'] img {
-  width: 50%;
-  height: 110%;
-  right: -9%;
-  top: -4%;
-  object-fit: contain;
-  filter: drop-shadow(5px 3px white) drop-shadow(-4px -2px black);
-}
-.at-home #art [data-art='p5'] img {
-  width: 92%;
-  right: -12%;
-  height: 135%;
-  top: 0;
 }
 [data-art='fata'] {
   --slide: 2vw;
@@ -502,22 +472,6 @@
   margin-bottom: 2vh;
   line-height: 1.4;
 }
-[data-scene='p3-running'] {
-  --focus-offset: -15vh;
-}
-[data-scene='p3-tasks'] {
-  --focus-offset: 9vh;
-}
-:root:not(.at-home) #art[data-scene='p5-logon'] img {
-  width: 43%;
-  right: -12%;
-}
-:root:not(.at-home) #art[data-scene='p5-running'] img {
-  right: -4%;
-}
-:root:not(.at-home) #art[data-scene='p5-drivers'] img {
-  right: -12%;
-}
 [data-scene='fata-running'] {
   --crop: 12%;
 }
@@ -542,14 +496,6 @@
 }
 .at-home #art [data-route-art='exit'] img:not([data-picture^='p4']) {
   filter: grayscale(1);
-}
-.at-home #art [data-art='p5']:not([data-route-art='logon'], [data-route-art='exit']) img {
-  height: 101%;
-  width: 61%;
-  right: -4%;
-}
-.at-home #art [data-art='p3']:not([data-route-art='logon'], [data-route-art='exit']) img {
-  left: calc(23% - 47.5vh + var(--focus-offset, 0vh));
 }
 #art .motif.custom-motion img.visible {
   width: 100% !important;
@@ -736,4 +682,163 @@
 }
 .golden-clip[data-route-art='drivers'] {
   --menu-focal: 66%;
+}
+#art :is([data-art='p3'], [data-art='p5']) img[data-picture] {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: var(--face, 50%) 50%;
+}
+[data-art='p3'] [data-picture='p3-logon'] {
+  --face: 78%;
+}
+[data-art='p3'] [data-picture='p3-running'] {
+  --face: 83%;
+}
+[data-art='p3'] [data-picture='p3-tasks'] {
+  --face: 44%;
+}
+[data-art='p3'] [data-picture='p3-services'] {
+  --face: 74%;
+}
+[data-art='p3'] [data-picture='p3-drivers'] {
+  --face: 15%;
+}
+[data-art='p5'] [data-picture='p5-logon'] {
+  --face: 14%;
+}
+[data-art='p5'] [data-picture='p5-running'] {
+  --face: 87%;
+}
+[data-art='p5'] [data-picture='p5-tasks'] {
+  --face: 13%;
+}
+[data-art='p5'] [data-picture='p5-services'] {
+  --face: 21%;
+}
+[data-art='p5'] [data-picture='p5-drivers'] {
+  --face: 49%;
+}
+[data-theme='p3'] #home nav {
+  left: 26%;
+}
+[data-theme='p5'] #home nav {
+  left: 59%;
+}
+.at-home #art [data-art='p3']:has(img[data-picture]):after {
+  z-index: 0;
+  background: linear-gradient(90deg, #00124f80, transparent 53%);
+}
+.at-home #art [data-art='p3']:has([data-picture='p3-drivers']) {
+  background: linear-gradient(100deg, #030716, #000);
+}
+.at-home #art [data-art='p3'] img[data-picture='p3-drivers'] {
+  left: 33%;
+  width: 67%;
+  object-position: 0 50%;
+  mask-image: linear-gradient(90deg, transparent, black 15%);
+}
+.at-home #art [data-art='p5'] img[data-picture='p5-drivers'] {
+  width: 78%;
+  object-position: 62% 50%;
+  mask-image: linear-gradient(90deg, #000 81%, transparent);
+}
+.at-home #art [data-art='p5']:has([data-picture='p5-drivers']) {
+  background: #000;
+}
+:root:not(.at-home) #art :is([data-art='p3'], [data-art='p5']) img[data-picture] {
+  width: 39%;
+  height: 100%;
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+:root:not(.at-home) #art [data-art='p5'] img[data-picture] {
+  left: auto;
+  right: 0;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+[data-theme='p3'] #home nav button.picked:before {
+  animation: blueSlash 0.28s ease-out;
+}
+[data-theme='p5'] #home nav button.picked:before {
+  animation: cutStamp 0.21s cubic-bezier(0.2, 0.8, 0.25, 1.25);
+}
+[data-theme='p4'] #home nav button.picked:before {
+  animation: goldSlide 0.25s ease-out;
+}
+@keyframes blueSlash {
+  from {
+    clip-path: polygon(0 55%, 0 45%, 0 45%, 0 55%);
+    translate: -0.6em 0.1em;
+  }
+}
+@keyframes cutStamp {
+  from {
+    scale: 1.32;
+    rotate: -7deg;
+    opacity: 0.2;
+  }
+  65% {
+    scale: 0.96;
+  }
+}
+@keyframes goldSlide {
+  from {
+    translate: -0.5em 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home nav button.picked:before {
+    animation: none !important;
+  }
+}
+.at-home #art [data-art='p5'] img[data-picture='p5-running'] {
+  top: 8.5%;
+  height: 91.5%;
+  object-position: 96% 0%;
+  mask-image: linear-gradient(transparent, black 6%);
+}
+.at-home #art [data-art='p5']:has([data-picture='p5-running']) {
+  background: #070707;
+}
+.at-home #art [data-art='p5'] img[data-picture='p5-drivers'] {
+  width: 70%;
+  object-position: 65% 50%;
+}
+.at-home #art [data-art='p3'] img[data-picture='p3-tasks'] {
+  width: 88%;
+  left: 12%;
+  mask-image: linear-gradient(90deg, transparent, black 18%);
+}
+:root:not(.at-home) #art [data-art='p5'] img[data-picture='p5-logon'] {
+  --face: 6%;
+}
+:root:not(.at-home) #art [data-art='p5'] img[data-picture='p5-running'] {
+  --face: 95%;
+  top: 9%;
+  height: 91%;
+}
+:root:not(.at-home) #art [data-art='p5'] img[data-picture='p5-services'] {
+  --face: 13%;
+}
+:root:not(.at-home) #art [data-art='p5'] img[data-picture='p5-drivers'] {
+  --face: 53%;
+}
+:root:not(.at-home) #art [data-art='p3'] img[data-picture='p3-logon'] {
+  --face: 80%;
+}
+:root:not(.at-home) #art [data-art='p3'] img[data-picture='p3-running'] {
+  --face: 86%;
+}
+[data-theme='p3'] #home .sparkles {
+  mask-image: linear-gradient(90deg, black, transparent 55%);
+  position: absolute;
+  inset: 0;
+}
+[data-theme='p5'] #home .sparkles {
+  mask-image: linear-gradient(0deg, black, transparent 38%);
+  position: absolute;
+  inset: 0;
 }

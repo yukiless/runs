@@ -122,11 +122,16 @@ func (a *app) request(token, cmd, id, desired string) bool {
 	}
 	if cmd == "art" {
 		pic, ok := gallery[id]
-		if !ok {
+		if !ok && !motionKey(id) {
 			return false
 		}
 		go func() {
-			src := pic.load(filepath.Join(filepath.Dir(a.path), "Art"))
+			var src string
+			if ok {
+				src = pic.load(filepath.Join(filepath.Dir(a.path), "Art"))
+			} else {
+				src = packedScene(id)
+			}
 			args, _ := json.Marshal([]string{id, src})
 			a.view.Dispatch(func() { a.view.Eval("window.receiveArt(..." + string(args) + ")") })
 		}()

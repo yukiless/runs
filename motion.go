@@ -35,6 +35,16 @@ func sceneMedia(dir, key string) string {
 	if src := readMotion(dir, key); src != "" {
 		return src
 	}
+	if !strings.HasPrefix(key, "p4-") {
+		return ""
+	}
+	return packedScene(key)
+}
+
+func packedScene(key string) string {
+	if !motionKey(key) {
+		return ""
+	}
 	data, err := assets.ReadFile("ui/motion/" + key + ".webp")
 	if err != nil {
 		return ""

@@ -12,12 +12,12 @@ import (
 
 func TestGallery(t *testing.T) {
 	seen := map[string]bool{}
-	for _, theme := range []string{"p3", "p4", "p5", "fata"} {
+	for _, theme := range []string{"p4", "fata"} {
 		for _, section := range []string{"home", "logon", "running", "tasks", "services", "drivers"} {
 			id := theme + "-" + section
 			p := gallery[id]
 			u, err := url.Parse(p.URL)
-			if err != nil || u.Scheme != "https" || (u.Host != "shared.akamai.steamstatic.com" && u.Host != "p3re.jp" && u.Host != "persona.atlus.com") || p.Size < 1 || p.Size > 4<<20 || len(p.Digest) != 64 || seen[p.Digest] {
+			if err != nil || u.Scheme != "https" || (u.Host != "shared.akamai.steamstatic.com" && u.Host != "persona.atlus.com") || p.Size < 1 || p.Size > 4<<20 || len(p.Digest) != 64 || seen[p.Digest] {
 				t.Fatal(id)
 			}
 			seen[p.Digest] = true
